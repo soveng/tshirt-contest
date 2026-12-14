@@ -11,12 +11,10 @@ export const RELAYS = [
   "wss://relay.damus.io/",
   "wss://nos.lol/",
   "wss://relay.primal.net/",
-  "wss://relay.nostr.band/",
+  "wss://nostr.mom/",
+  "wss://relay.ditto.pub/",
+  "wss://relay.nostr.net/",
   "wss://nostr.wine/",
-  "wss://nostr.bitcoiner.social/",
-  "wss://relay.snort.social/",
-  "wss://relay.current.fyi/",
-  "wss://index.hzrd149.com/",
 ];
 
 /** Relays used to look up profiles and relay lists */
