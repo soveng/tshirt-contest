@@ -1,4 +1,4 @@
-import { nip19 } from "nostr-tools";
+import { eventId, npub } from "./contests/shared";
 
 /** The hashtag designers use to submit ("#SovEng" lowercased for the "t" tag) */
 export const HASHTAG = "soveng";
@@ -55,15 +55,8 @@ const EXCLUDED_ENTRY_REFS = [
   "nevent1qgsxurmn0quhy9dvykudd2rqawgaa6x9arltlenw4ka99ymw90mf3agqyqhhyxmym06wqcd5cusln36nzlz6n7csee3rspd6tzkw8uxgdeq9j6838a9",
 ];
 
-function decodeEventId(ref: string): string {
-  const decoded = nip19.decode(ref);
-  if (decoded.type === "nevent") return decoded.data.id;
-  if (decoded.type === "note") return decoded.data;
-  throw new Error(`Not an event reference: ${ref}`);
-}
-
-export const EXTRA_ENTRY_IDS = EXTRA_ENTRY_REFS.map(decodeEventId);
-export const EXCLUDED_ENTRY_IDS = new Set(EXCLUDED_ENTRY_REFS.map(decodeEventId));
+export const EXTRA_ENTRY_IDS = EXTRA_ENTRY_REFS.map(eventId);
+export const EXCLUDED_ENTRY_IDS = new Set(EXCLUDED_ENTRY_REFS.map(eventId));
 
 /** Only look at activity from when the contest opened */
 export const CONTEST_SINCE = Math.floor(new Date("2026-05-26T00:00:00Z").getTime() / 1000);
@@ -87,17 +80,11 @@ const JUDGE_NPUBS = [
   "npub1tdc9um9kqfp9cqvjqtwswzsvqzdsgzkpn9swamed3286kfwpaljsrr8r0y",
 ];
 
-function decodeNpub(npub: string): string {
-  const decoded = nip19.decode(npub);
-  if (decoded.type !== "npub") throw new Error(`Not an npub: ${npub}`);
-  return decoded.data;
-}
-
 /** Judge pubkeys in hex */
-export const JUDGE_PUBKEYS = JUDGE_NPUBS.map(decodeNpub);
+export const JUDGE_PUBKEYS = JUDGE_NPUBS.map(npub);
 
 /** Official account pubkey in hex */
-const OFFICIAL_PUBKEY = decodeNpub(OFFICIAL_NPUB);
+const OFFICIAL_PUBKEY = npub(OFFICIAL_NPUB);
 
 /** Fast lookup for "is this pubkey a judge" */
 export const JUDGE_SET = new Set(JUDGE_PUBKEYS);
@@ -105,7 +92,7 @@ export const JUDGE_SET = new Set(JUDGE_PUBKEYS);
 /** Authors whose own posts never count as entries (official account + organizer) */
 export const EXCLUDED_AUTHOR_PUBKEYS = new Set([
   OFFICIAL_PUBKEY,
-  decodeNpub("npub1dergggklka99wwrs92yz8wdjs952h2ux2ha2ed598ngwu9w7a6fsh9xzpc"),
+  npub("npub1dergggklka99wwrs92yz8wdjs952h2ux2ha2ed598ngwu9w7a6fsh9xzpc"),
 ]);
 
 /** Relay subscription filters for discovering candidate entries */
