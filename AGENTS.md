@@ -21,7 +21,7 @@ Read [README.md](README.md), then [STYLE.md](STYLE.md) and [CONTRIBUTING.md](CON
 | Local development | `npm run dev` |
 | Styling | Tailwind with the tokens in `src/index.css` |
 
-`src/contests/`, `src/core/`, `src/nostr/` and the snapshot scripts are being introduced. Until they land, `src/config.ts` holds contest facts.
+`src/nostr/` is being introduced. Until it lands, the legacy `src/config.ts`, `src/nostr.ts` and `src/hooks.ts` connect the app to `src/contests/` and `src/core/`.
 
 ## Scope
 

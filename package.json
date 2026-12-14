@@ -13,7 +13,8 @@
     "guard": "bash scripts/guard.sh",
     "budgets": "bash scripts/budgets.sh",
     "check": "npm run lint && npm test && npm run dupes && npm run guard && npm run budgets && npm run build",
-    "generate:og": "node scripts/generate-og.mjs"
+    "generate:og": "node scripts/generate-og.mjs",
+    "snapshot": "tsx scripts/snapshot.ts"
   },
   "dependencies": {
     "applesauce-accounts": "^6.2.0",
@@ -42,6 +43,7 @@
     "postcss": "^8.5.15",
     "sharp": "^0.34.5",
     "tailwindcss": "^4.3.0",
+    "tsx": "^4.23.16",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.59.2",
     "vite": "^8.0.12",

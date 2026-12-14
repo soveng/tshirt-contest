@@ -24,4 +24,10 @@ npm run dev
 npm run build
 ```
 
-Judges, relays, and the rating namespace live in `src/config.ts`.
+## Archive
+
+```bash
+npm run snapshot -- sec-08   # signed events into public/data/sec-08.json
+```
+
+Each contest's dates, judges, entry rule and rating namespace live in `src/contests/`. Shared relays live in `src/contests/shared.ts`.

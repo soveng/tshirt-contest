@@ -1,13 +1,23 @@
 import { finalizeEvent, generateSecretKey, type NostrEvent } from "nostr-tools";
 import { describe, expect, test } from "vitest";
 
-import { emptySnapshot, mergeSnapshot, validEvents, type Snapshot } from "./snapshot";
+import { sec09 } from "../contests/sec-09";
+import { OFFICIAL_PUBKEY } from "../contests/shared";
+import {
+  buildSnapshot,
+  emptySnapshot,
+  mergeSnapshot,
+  ratedButMissing,
+  relatedFilters,
+  validEvents,
+  type Snapshot,
+} from "./snapshot";
 
 const key = generateSecretKey();
 
-function signed(kind: number, createdAt: number, content = ""): NostrEvent {
+function signed(kind: number, createdAt: number, content = "", tags: string[][] = []): NostrEvent {
   // A JSON round trip drops the verified flag that finalizeEvent caches on the object.
-  return JSON.parse(JSON.stringify(finalizeEvent({ kind, created_at: createdAt, tags: [], content }, key)));
+  return JSON.parse(JSON.stringify(finalizeEvent({ kind, created_at: createdAt, tags, content }, key)));
 }
 
 function snapshot(parts: Partial<Snapshot>): Snapshot {
@@ -52,11 +62,58 @@ describe("mergeSnapshot", () => {
     const backward = mergeSnapshot(snapshot({ media: m2 }), snapshot({ media: m1 }));
     expect(JSON.stringify(forward)).toBe(JSON.stringify(backward));
   });
+
+  test("writes event fields in one order whatever order a relay sent", () => {
+    const reordered = { sig: a.sig, tags: a.tags, content: a.content, kind: a.kind, created_at: a.created_at, pubkey: a.pubkey, id: a.id };
+    const stored = mergeSnapshot(snapshot({ entries: [reordered] }), snapshot({}));
+    expect(Object.keys(stored.entries[0])).toEqual(["id", "pubkey", "created_at", "kind", "tags", "content", "sig"]);
+  });
 });
 
 describe("validEvents", () => {
   test("drops an event whose content was changed after signing", () => {
     const tampered = { ...a, content: "changed" };
     expect(validEvents([a, tampered])).toEqual([a]);
+  });
+});
+
+describe("building a snapshot", () => {
+  const contest = { ...sec09, include: [], exclude: [] };
+  const entryTags = [["t", "soveng"], ["p", OFFICIAL_PUBKEY]];
+  const entry = signed(1, contest.opensAt + 1, "https://img.example/shirt.png", entryTags);
+  const chatter = signed(1, contest.opensAt + 2, "no image", entryTags);
+
+  test("relatedFilters asks for contest ratings, author deletions and profiles", () => {
+    expect(relatedFilters(contest, [entry])).toEqual([
+      { kinds: [1985], authors: contest.judges, "#L": [contest.ratingNamespace] },
+      { kinds: [5], authors: [entry.pubkey], "#e": [entry.id] },
+      { kinds: [0], authors: [entry.pubkey, ...contest.judges] },
+    ]);
+  });
+
+  test("relatedFilters asks only for judge profiles before there are entries", () => {
+    expect(relatedFilters(contest, [])).toEqual([
+      { kinds: [1985], authors: contest.judges, "#L": [contest.ratingNamespace] },
+      { kinds: [0], authors: contest.judges },
+    ]);
+  });
+
+  test("buildSnapshot keeps valid entries and sorts the rest by kind", () => {
+    const [profile, deletion, rating] = [signed(0, 1), signed(5, 2), signed(1985, 3)];
+    const forge = (e: NostrEvent) => ({ ...e, content: `${e.content} forged` });
+    const related = [profile, deletion, rating, forge(profile), forge(rating)];
+    const built = buildSnapshot(contest, [entry, chatter, forge(entry)], related);
+    expect(built).toEqual({ ...emptySnapshot(contest.id), entries: [entry], profiles: [profile], deletions: [deletion], ratings: [rating] });
+  });
+
+  test("ratedButMissing lists rated ids that are neither stored nor excluded", () => {
+    const [stored, missing, excluded] = ["1", "2", "3"].map((d) => d.repeat(64));
+    const ratings = [stored, missing, excluded].map((id, i) => ({
+      ...signed(1985, i),
+      pubkey: contest.judges[0],
+      tags: [["L", contest.ratingNamespace], ["l", "3", contest.ratingNamespace], ["e", id]],
+    }));
+    const archive = snapshot({ entries: [{ ...entry, id: stored }], ratings });
+    expect(ratedButMissing(archive, { ...contest, exclude: [excluded] })).toEqual([missing]);
   });
 });

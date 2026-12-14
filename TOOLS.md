@@ -11,6 +11,7 @@ Add a row before using a new tool.
 | Nostr encoding and signatures | nostr-tools | npm dependency | app, scripts | chosen |
 | Image resizing, OG images | sharp | npm dev dependency | scripts | chosen |
 | Unit tests | Vitest | npm dev dependency | checks | chosen |
+| Run TypeScript scripts | tsx | npm dev dependency | scripts | chosen |
 | Lint, file size, complexity | ESLint with typescript-eslint | npm dev dependency | checks | chosen |
 | Repeated code | jscpd | npm dev dependency | checks | chosen |
 | Line budgets | `scripts/budgets.sh` | own | checks | chosen |
