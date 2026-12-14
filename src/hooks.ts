@@ -12,7 +12,8 @@ import {
   RATING_NAMESPACE,
 } from "./config";
 import { scoreSubmissions } from "./ratings";
-import { hasVideo, toSubmission } from "./submissions";
+import { hasVideo } from "./core/media";
+import { toSubmission } from "./submissions";
 import type { Submission, SubmissionScore } from "./types";
 
 export interface RankedSubmission {
