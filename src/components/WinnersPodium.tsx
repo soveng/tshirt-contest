@@ -1,6 +1,7 @@
 import type { RankedSubmission } from "../hooks";
 import { Author } from "./Author";
-import { EntryCarousel, useEntryCarousel } from "./EntryCarousel";
+import { EntryCarousel } from "./EntryCarousel";
+import { useEntryCarousel } from "./use-entry-carousel";
 import { EntryDateLink } from "./EntryDateLink";
 import { ResultsScore } from "./ResultsScore";
 
@@ -12,11 +13,11 @@ function WinnerCard({
   featured?: boolean;
 }) {
   const { submission, score, rank } = item;
-  const carousel = useEntryCarousel(submission);
+  const { rootRef, active, image, hasCarousel, showSlide } = useEntryCarousel(submission);
 
   return (
     <article
-      ref={carousel.rootRef}
+      ref={rootRef}
       className={`overflow-hidden rounded-xl border border-edge bg-panel-2 ${
         featured ? "sm:scale-[1.03] sm:shadow-lg sm:shadow-flame/5" : ""
       }`}
@@ -24,10 +25,10 @@ function WinnerCard({
       <div className="relative bg-ink">
         <EntryCarousel
           submission={submission}
-          active={carousel.active}
-          image={carousel.image}
-          hasCarousel={carousel.hasCarousel}
-          showSlide={carousel.showSlide}
+          active={active}
+          image={image}
+          hasCarousel={hasCarousel}
+          showSlide={showSlide}
           imageClassName="block w-full object-cover"
           tapToNavigate
         />
