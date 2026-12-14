@@ -79,7 +79,7 @@ export function useEntriesLoading(): boolean {
 const EMPTY_SCORE: SubmissionScore = { average: null, count: 0, byJudge: {} };
 
 /** Per-submission judge scores from kind-1985 label events. */
-export function useSubmissionScores(): Map<string, SubmissionScore> {
+function useSubmissionScores(): Map<string, SubmissionScore> {
   const ratings = use$(
     () => eventStore.timeline({ kinds: [1985], authors: JUDGE_PUBKEYS, "#L": [RATING_NAMESPACE] }),
     [],
@@ -89,7 +89,7 @@ export function useSubmissionScores(): Map<string, SubmissionScore> {
 }
 
 /** Sort rated entries by average with competition ranks (ties share rank). */
-export function sortLeaderboard(
+function sortLeaderboard(
   submissions: Submission[],
   scores: Map<string, SubmissionScore>,
 ): RankedSubmission[] {

@@ -4,7 +4,7 @@ import { nip19 } from "nostr-tools";
 export const HASHTAG = "soveng";
 
 /** `#t` tag values to match — relay filters are case-sensitive */
-export const HASHTAG_TAGS = ["soveng", "SovEng", "SOVENG"];
+const HASHTAG_TAGS = ["soveng", "SovEng", "SOVENG"];
 
 /** Relays we read submissions from and publish ratings to */
 export const RELAYS = [
@@ -24,18 +24,15 @@ export const LOOKUP_RELAYS = ["wss://purplepag.es/", "wss://index.hzrd149.com/"]
 export const RATING_NAMESPACE = "io.sovereignengineering.tshirt";
 
 /** The official Sovereign Engineering account that acknowledges entries */
-export const OFFICIAL_NPUB =
+const OFFICIAL_NPUB =
   "npub1s0veng2gvfwr62acrxhnqexq76sj6ldg3a5t935jy8e6w3shr5vsnwrmq5";
-
-/** The contest announcement note; official replies thread off it but it isn't an entry */
-export const ANNOUNCEMENT_ID = "2ba7d8b0dfdf550e4a883ac1ac4b1425fa6f514933010a30c1b4e9c79bc536f0";
 
 /**
  * Entries that should be included even without an official acknowledgement
  * (e.g. clear submissions the official account hasn't replied to). Add the
  * note as a nevent or note id.
  */
-export const EXTRA_ENTRY_REFS = [
+const EXTRA_ENTRY_REFS = [
   "nevent1qqsq8tqdyx27al0pkaf85p47s6hgt33wlg202tgh4t3mq33u972s5ucs8he9g",
   "nevent1qqszg2xejhjp3gcgz5hlfd7w2hpw94d4mffj2xgwxjn3dr5lzjx83hqqqdwtd",
   "nevent1qqspf4t46uvyvhace5d2tgulu869sedpy52undje0tmz8c5whjm5lss8z9xnw",
@@ -47,7 +44,7 @@ export const EXTRA_ENTRY_REFS = [
  * Notes to hide even if the official account acknowledged them by mistake.
  * Add as nevent or note id.
  */
-export const EXCLUDED_ENTRY_REFS = [
+const EXCLUDED_ENTRY_REFS = [
   "nevent1qgsr3lnm9dfpteq209tgjgzc3dvgd43p0fp4wrpgcz3jud43yghfq8sqyp80whqxxnuez4r8eyc8y6fas88l3e9krst5aqetkqk074qtdug3yvr3rnl",
   "nevent1qgstdp3mrrh5ttnvjjvx6psufgwjf5l8c6hxw7y5ej4r4sy2p8s4vmqqyrk0fejvj7kce2qae3ldyn865dsqsxj0tqxmllf3d34d0tzkysfv55udxp5",
   "nevent1qgsdjyv3uv8qq3ztjskqaqk263ctx2h3w9mycgn4hmstmxfh0m75qagqypcty3rqh6s457q92tfc382tq930dhrnp9qsmd4gqnzne9ww2lyz7u290v4",
@@ -83,7 +80,7 @@ export const SOVENG_TAG_URL = `https://ants.sh/?q=${encodeURIComponent(
 ).replace(/%20/g, "+")}`;
 
 /** The five judges, by npub */
-export const JUDGE_NPUBS = [
+const JUDGE_NPUBS = [
   "npub1dergggklka99wwrs92yz8wdjs952h2ux2ha2ed598ngwu9w7a6fsh9xzpc",
   "npub1l2vyh47mk2p0qlsku7hg0vn29faehy9hy34ygaclpn66ukqp3afqutajft",
   "npub16c9a45p5dr6l3jzmrvgdh9m7xy994tatxd6sm7kmxaygkq4lertsfnacfm",
@@ -100,7 +97,7 @@ function decodeNpub(npub: string): string {
 export const JUDGE_PUBKEYS = JUDGE_NPUBS.map(decodeNpub);
 
 /** Official account pubkey in hex */
-export const OFFICIAL_PUBKEY = decodeNpub(OFFICIAL_NPUB);
+const OFFICIAL_PUBKEY = decodeNpub(OFFICIAL_NPUB);
 
 /** Fast lookup for "is this pubkey a judge" */
 export const JUDGE_SET = new Set(JUDGE_PUBKEYS);
