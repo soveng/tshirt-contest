@@ -28,6 +28,7 @@ npm run build
 
 ```bash
 npm run snapshot -- sec-08   # signed events into public/data/sec-08.json
+npm run media -- sec-08      # image copies into public/media/
 ```
 
 Each contest's dates, judges, entry rule and rating namespace live in `src/contests/`. Shared relays live in `src/contests/shared.ts`.
