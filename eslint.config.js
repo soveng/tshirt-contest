@@ -18,5 +18,15 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      'max-lines': ['error', 150],
+      complexity: ['error', 8],
+    },
+  },
+  {
+    // A legacy file that predates the budgets. The multi-contest rewrite replaces it.
+    // Do not add files here.
+    files: ['src/components/Header.tsx'],
+    rules: { 'max-lines': 'off', complexity: 'off' },
   },
 ])

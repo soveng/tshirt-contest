@@ -8,10 +8,16 @@ function shortNpub(pubkey: string): string {
   return `${npub.slice(0, 10)}…${npub.slice(-4)}`;
 }
 
-export function Author({ pubkey, size = 28 }: { pubkey: string; size?: number }) {
+function useAuthor(pubkey: string) {
   const profile = useProfile(pubkey);
-  const name = getDisplayName(profile) || shortNpub(pubkey);
-  const picture = getProfilePicture(profile, `https://robohash.org/${pubkey}.png?set=set1`);
+  return {
+    name: getDisplayName(profile) || shortNpub(pubkey),
+    picture: getProfilePicture(profile, `https://robohash.org/${pubkey}.png?set=set1`),
+  };
+}
+
+export function Author({ pubkey, size = 28 }: { pubkey: string; size?: number }) {
+  const { name, picture } = useAuthor(pubkey);
 
   return (
     <div className="flex min-w-0 items-center gap-2">
@@ -34,9 +40,7 @@ export function Author({ pubkey, size = 28 }: { pubkey: string; size?: number })
 
 /** Just the avatar, for compact rows like per-judge ratings */
 export function AuthorAvatar({ pubkey, size = 24 }: { pubkey: string; size?: number }) {
-  const profile = useProfile(pubkey);
-  const name = getDisplayName(profile) || shortNpub(pubkey);
-  const picture = getProfilePicture(profile, `https://robohash.org/${pubkey}.png?set=set1`);
+  const { name, picture } = useAuthor(pubkey);
 
   return (
     <img

@@ -1,8 +1,8 @@
-import { useState } from "react";
-import { CONTEST } from "../config";
+import { useId, useState } from "react";
+import { MAX_STARS } from "../core/ratings";
 
 function Star({ fill, size }: { fill: number; size: number }) {
-  const id = `star-${Math.random().toString(36).slice(2)}`;
+  const id = useId();
   const clamped = Math.max(0, Math.min(1, fill));
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden>
@@ -27,7 +27,7 @@ function Star({ fill, size }: { fill: number; size: number }) {
 export function StarsDisplay({ value, size = 16 }: { value: number; size?: number }) {
   return (
     <div className="flex items-center gap-0.5">
-      {Array.from({ length: CONTEST.maxRating }, (_, i) => (
+      {Array.from({ length: MAX_STARS }, (_, i) => (
         <Star key={i} size={size} fill={value - i} />
       ))}
     </div>
@@ -56,7 +56,7 @@ export function StarsInput({
       className={`flex items-center ${spread ? "w-full justify-between" : "gap-1"}`}
       onMouseLeave={() => setHover(0)}
     >
-      {Array.from({ length: CONTEST.maxRating }, (_, i) => {
+      {Array.from({ length: MAX_STARS }, (_, i) => {
         const star = i + 1;
         return (
           <button

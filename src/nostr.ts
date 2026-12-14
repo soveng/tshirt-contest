@@ -5,10 +5,7 @@ import { AccountManager } from "applesauce-accounts";
 import { ExtensionAccount, registerCommonAccountTypes } from "applesauce-accounts/accounts";
 
 import {
-  CONTEST_SINCE,
-  CONTEST_UNTIL,
-  EXTRA_ENTRY_IDS,
-  entryIngestFilters,
+  ENTRY_FILTERS,
   JUDGE_PUBKEYS,
   LOOKUP_RELAYS,
   RATING_NAMESPACE,
@@ -72,27 +69,14 @@ export function logout(): void {
   if (active) accounts.removeAccount(active);
 }
 
-/**
- * Subscribe to candidate contest entries and pipe them into the store:
- * - notes that tag the official account, or
- * - notes carrying the contest hashtag
- * Image and author filtering happens when entries are read (see useSubmissions).
- */
+/** Subscribe to candidate entries. useSubmissions applies the entry rules. */
 export function startEntryIngest(): () => void {
   const entries = pool
-    .subscription(RELAYS, entryIngestFilters(CONTEST_SINCE, CONTEST_UNTIL))
+    .subscription(RELAYS, ENTRY_FILTERS)
     .pipe(onlyEvents())
     .subscribe((event) => eventStore.add(event));
 
-  // Always load the manually allowlisted entries (they may predate the contest window)
-  const loaders = EXTRA_ENTRY_IDS.map((id) =>
-    pool.request(RELAYS, { ids: [id] }).subscribe((entry) => eventStore.add(entry)),
-  );
-
-  return () => {
-    entries.unsubscribe();
-    for (const loader of loaders) loader.unsubscribe();
-  };
+  return () => entries.unsubscribe();
 }
 
 /** Load judge rating events — only needed on /judges, not the public gallery. */
