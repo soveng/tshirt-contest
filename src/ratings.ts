@@ -5,7 +5,7 @@ import { CONTEST, HASHTAG, JUDGE_SET, RATING_NAMESPACE, RELAYS } from "./config"
 import type { JudgeRating, Submission, SubmissionScore } from "./types";
 
 /** Parse a kind-1985 label event into a rating, or null if it isn't a valid judge rating */
-export function parseRating(event: NostrEvent): JudgeRating | null {
+function parseRating(event: NostrEvent): JudgeRating | null {
   if (event.kind !== 1985) return null;
   if (!JUDGE_SET.has(event.pubkey)) return null;
 
