@@ -79,7 +79,7 @@ export const SOVENG_TAG_URL = `https://ants.sh/?q=${encodeURIComponent(
   `#SovEng since:${CONTEST_SINCE_DATE} until:${CONTEST_UNTIL_DATE}`,
 ).replace(/%20/g, "+")}`;
 
-/** The five judges, by npub */
+/** The four judges, by npub */
 const JUDGE_NPUBS = [
   "npub1dergggklka99wwrs92yz8wdjs952h2ux2ha2ed598ngwu9w7a6fsh9xzpc",
   "npub1l2vyh47mk2p0qlsku7hg0vn29faehy9hy34ygaclpn66ukqp3afqutajft",
