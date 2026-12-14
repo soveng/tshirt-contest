@@ -2,7 +2,7 @@ import { verifyEvent, type Filter, type NostrEvent } from "nostr-tools";
 
 import type { Contest } from "../contests/types";
 import { isEntry } from "./entries";
-import type { MediaMap } from "./media";
+import { extractImages, type MediaMap } from "./media";
 import { scoreSubmissions } from "./ratings";
 
 /** The archived events of one contest, stored at public/data/<contest>.json. */
@@ -93,4 +93,10 @@ export function buildSnapshot(c: Contest, candidates: NostrEvent[], related: Nos
 export function ratedButMissing(s: Snapshot, c: Contest): string[] {
   const stored = new Set([...s.entries.map((e) => e.id), ...c.exclude]);
   return [...scoreSubmissions(s.ratings, c).keys()].filter((id) => !stored.has(id));
+}
+
+/** Entry image URLs that have no stored copy yet. */
+export function unstoredImages(s: Snapshot): string[] {
+  const urls = new Set(s.entries.flatMap(extractImages));
+  return [...urls].filter((url) => !(url in s.media));
 }

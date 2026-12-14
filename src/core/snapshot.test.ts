@@ -8,6 +8,7 @@ import {
   emptySnapshot,
   mergeSnapshot,
   ratedButMissing,
+  unstoredImages,
   relatedFilters,
   validEvents,
   type Snapshot,
@@ -115,5 +116,14 @@ describe("building a snapshot", () => {
     }));
     const archive = snapshot({ entries: [{ ...entry, id: stored }], ratings });
     expect(ratedButMissing(archive, { ...contest, exclude: [excluded] })).toEqual([missing]);
+  });
+});
+
+describe("unstoredImages", () => {
+  test("lists entry images without a stored copy, once each", () => {
+    const stored = "https://img.example/stored.png";
+    const fresh = "https://img.example/fresh.png";
+    const entries = [signed(1, 1, `${stored} ${fresh}`), signed(1, 2, fresh)];
+    expect(unstoredImages(snapshot({ entries, media: media(stored) }))).toEqual([fresh]);
   });
 });

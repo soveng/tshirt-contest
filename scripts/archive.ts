@@ -9,7 +9,7 @@ import type { Contest } from "../src/contests/types";
 import { emptySnapshot, type Snapshot } from "../src/core/snapshot";
 
 /** The repo root, so the scripts work from any directory. */
-const ROOT = fileURLToPath(new URL("..", import.meta.url));
+export const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
 export function contestFromArgs(): Contest {
   const contest = getContest(process.argv[2]);
