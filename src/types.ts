@@ -1,13 +1,4 @@
-import type { NostrEvent } from "nostr-tools";
-
-export interface Submission {
-  id: string;
-  pubkey: string;
-  createdAt: number;
-  content: string;
-  images: string[];
-  event: NostrEvent;
-}
+export type { Submission } from "./core/entries";
 
 export interface JudgeRating {
   judge: string;

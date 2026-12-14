@@ -13,7 +13,7 @@ import {
 } from "./config";
 import { scoreSubmissions } from "./ratings";
 import { hasVideo } from "./core/media";
-import { toSubmission } from "./submissions";
+import { toSubmission } from "./core/entries";
 import type { Submission, SubmissionScore } from "./types";
 
 export interface RankedSubmission {
