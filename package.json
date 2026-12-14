@@ -6,22 +6,26 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "generate:og": "node scripts/generate-og.mjs",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint . && shellcheck scripts/*.sh",
+    "test": "vitest run --passWithNoTests",
+    "dupes": "jscpd --min-lines 6 --threshold 0 --exit-code 1 --reporters console src scripts",
+    "guard": "bash scripts/guard.sh",
+    "budgets": "bash scripts/budgets.sh",
+    "check": "npm run lint && npm test && npm run dupes && npm run guard && npm run budgets && npm run build",
+    "generate:og": "node scripts/generate-og.mjs"
   },
   "dependencies": {
-    "applesauce-common": "^6.1.0",
+    "applesauce-accounts": "^6.2.0",
+    "applesauce-content": "^6.2.0",
     "applesauce-core": "^6.1.0",
     "applesauce-loaders": "^6.1.0",
     "applesauce-react": "^6.0.0",
     "applesauce-relay": "^6.0.3",
-    "applesauce-signers": "^6.0.1",
     "nostr-tools": "^2.23.5",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
-    "react-router-dom": "^7.17.0",
-    "rxjs": "^7.8.2"
+    "react-router-dom": "^7.17.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -30,16 +34,22 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
-    "autoprefixer": "^10.5.0",
     "eslint": "^10.3.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
+    "jscpd": "^5.4.3",
     "postcss": "^8.5.15",
     "sharp": "^0.34.5",
     "tailwindcss": "^4.3.0",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.59.2",
-    "vite": "^8.0.12"
+    "vite": "^8.0.12",
+    "vitest": "^4.1.12"
+  },
+  "knip": {
+    "ignoreBinaries": [
+      "shellcheck"
+    ]
   }
 }

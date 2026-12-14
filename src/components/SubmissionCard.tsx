@@ -1,6 +1,7 @@
 import type { RankedSubmission } from "../hooks";
 import { Author } from "./Author";
-import { EntryCarousel, useEntryCarousel } from "./EntryCarousel";
+import { EntryCarousel } from "./EntryCarousel";
+import { useEntryCarousel } from "./use-entry-carousel";
 import { EntryDateLink } from "./EntryDateLink";
 import { NoteContent } from "./NoteContent";
 import { RateStars } from "./RateStars";
@@ -37,21 +38,21 @@ export function SubmissionCard({
 }) {
   const { submission, score } = item;
   const myRating = viewerPubkey ? score.byJudge[viewerPubkey] : undefined;
-  const carousel = useEntryCarousel(submission);
+  const { rootRef, active, image, hasCarousel, showSlide } = useEntryCarousel(submission);
 
   return (
     <article
-      ref={carousel.rootRef}
+      ref={rootRef}
       style={{ animationDelay: `${Math.min(index, 12) * 45}ms` }}
       className="min-w-0 animate-[pop_0.4s_ease-out_both] lg:grid lg:grid-cols-[minmax(0,1fr)_min(17rem,32%)] lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,1fr)_min(20rem,28%)] xl:gap-10"
     >
       <div className="relative min-w-0 overflow-hidden rounded-xl border border-edge bg-ink">
         <EntryCarousel
           submission={submission}
-          active={carousel.active}
-          image={carousel.image}
-          hasCarousel={carousel.hasCarousel}
-          showSlide={carousel.showSlide}
+          active={active}
+          image={image}
+          hasCarousel={hasCarousel}
+          showSlide={showSlide}
           imageClassName="block w-full"
         />
       </div>
