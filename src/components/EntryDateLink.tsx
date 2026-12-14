@@ -2,7 +2,7 @@ import { nip19 } from "nostr-tools";
 
 import type { Submission } from "../types";
 
-export function formatSubmissionDate(unixSeconds: number): string {
+function formatSubmissionDate(unixSeconds: number): string {
   return new Intl.DateTimeFormat("en-US", {
     month: "short",
     day: "numeric",

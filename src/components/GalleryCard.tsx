@@ -1,23 +1,24 @@
 import type { Submission } from "../types";
 import { Author } from "./Author";
-import { EntryCarousel, useEntryCarousel } from "./EntryCarousel";
+import { EntryCarousel } from "./EntryCarousel";
+import { useEntryCarousel } from "./use-entry-carousel";
 import { EntryDateLink } from "./EntryDateLink";
 
 export function GalleryCard({ submission }: { submission: Submission }) {
-  const carousel = useEntryCarousel(submission);
+  const { rootRef, active, image, hasCarousel, showSlide } = useEntryCarousel(submission);
 
   return (
     <article
-      ref={carousel.rootRef}
+      ref={rootRef}
       className="mb-5 break-inside-avoid overflow-hidden rounded-xl border border-edge bg-panel-2"
     >
       <div className="relative bg-ink">
         <EntryCarousel
           submission={submission}
-          active={carousel.active}
-          image={carousel.image}
-          hasCarousel={carousel.hasCarousel}
-          showSlide={carousel.showSlide}
+          active={active}
+          image={image}
+          hasCarousel={hasCarousel}
+          showSlide={showSlide}
           imageClassName="block w-full"
           tapToNavigate
         />

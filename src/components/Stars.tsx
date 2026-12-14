@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { CONTEST } from "../config";
 
 function Star({ fill, size }: { fill: number; size: number }) {
-  const id = `star-${Math.random().toString(36).slice(2)}`;
+  const id = useId();
   const clamped = Math.max(0, Math.min(1, fill));
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden>
