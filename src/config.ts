@@ -6,19 +6,7 @@ export const HASHTAG = "soveng";
 /** `#t` tag values to match — relay filters are case-sensitive */
 const HASHTAG_TAGS = ["soveng", "SovEng", "SOVENG"];
 
-/** Relays we read submissions from and publish ratings to */
-export const RELAYS = [
-  "wss://relay.damus.io/",
-  "wss://nos.lol/",
-  "wss://relay.primal.net/",
-  "wss://nostr.mom/",
-  "wss://relay.ditto.pub/",
-  "wss://relay.nostr.net/",
-  "wss://nostr.wine/",
-];
-
-/** Relays used to look up profiles and relay lists */
-export const LOOKUP_RELAYS = ["wss://purplepag.es/", "wss://index.hzrd149.com/"];
+export { LOOKUP_RELAYS, RELAYS } from "./contests/shared";
 
 /** NIP-32 label namespace that scopes a rating to this contest */
 export const RATING_NAMESPACE = "io.sovereignengineering.tshirt";
