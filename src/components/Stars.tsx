@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { CONTEST } from "../config";
+import { MAX_STARS } from "../core/ratings";
 
 function Star({ fill, size }: { fill: number; size: number }) {
   const id = useId();
@@ -27,7 +27,7 @@ function Star({ fill, size }: { fill: number; size: number }) {
 export function StarsDisplay({ value, size = 16 }: { value: number; size?: number }) {
   return (
     <div className="flex items-center gap-0.5">
-      {Array.from({ length: CONTEST.maxRating }, (_, i) => (
+      {Array.from({ length: MAX_STARS }, (_, i) => (
         <Star key={i} size={size} fill={value - i} />
       ))}
     </div>
@@ -56,7 +56,7 @@ export function StarsInput({
       className={`flex items-center ${spread ? "w-full justify-between" : "gap-1"}`}
       onMouseLeave={() => setHover(0)}
     >
-      {Array.from({ length: CONTEST.maxRating }, (_, i) => {
+      {Array.from({ length: MAX_STARS }, (_, i) => {
         const star = i + 1;
         return (
           <button

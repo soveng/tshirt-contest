@@ -1,5 +1,5 @@
 /** Who counts as an entrant: the hashtag or a mention of the official account, or both. */
-export type EntryRule = "hashtag-or-mention" | "hashtag-and-mention";
+type EntryRule = "hashtag-or-mention" | "hashtag-and-mention";
 
 export type Phase = "open" | "judging" | "final";
 

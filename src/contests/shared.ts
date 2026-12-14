@@ -38,9 +38,6 @@ export const RELAYS = [
   "wss://nostr.wine/",
 ];
 
-/** Relays that still held the June 2026 notes when the others had pruned them. */
-export const ARCHIVE_RELAYS = ["wss://nostr.mom/", "wss://relay.ditto.pub/", "wss://relay.nostr.net/"];
-
 /** Relays for profiles and relay lists. */
 export const LOOKUP_RELAYS = ["wss://purplepag.es/", "wss://index.hzrd149.com/"];
 
