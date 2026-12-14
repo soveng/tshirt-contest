@@ -3,18 +3,14 @@ import { use$ } from "applesauce-react/hooks";
 
 import { accounts, eventStore } from "./nostr";
 import {
-  CONTEST_UNTIL,
-  entryTimelineFilters,
-  EXCLUDED_AUTHOR_PUBKEYS,
-  EXCLUDED_ENTRY_IDS,
+  ENTRY_FILTERS,
   JUDGE_PUBKEYS,
   JUDGE_SET,
   LEGACY_CONTEST,
   RATING_NAMESPACE,
 } from "./config";
 import { rankSubmissions, scoreSubmissions, type Ranked } from "./core/ratings";
-import { hasVideo } from "./core/media";
-import { toSubmission } from "./core/entries";
+import { isEntry, toSubmission } from "./core/entries";
 import type { Submission, SubmissionScore } from "./types";
 
 export type RankedSubmission = Ranked;
@@ -35,29 +31,18 @@ export function useProfile(pubkey: string | undefined) {
   return use$(() => (pubkey ? eventStore.profile(pubkey) : undefined), [pubkey]);
 }
 
-/**
- * Confirmed contest entries, newest first. No ratings — for the public gallery.
- *
- * An entry is any note that tags the official account or carries the contest
- * hashtag (plus the manual allowlist), as long as it has an image and is not
- * authored by an excluded account.
- */
+/** Entries newest first, without ratings, for the public gallery. */
 export function useSubmissions(): Submission[] {
-  const notes = use$(
-    () => eventStore.timeline(entryTimelineFilters()),
-    [],
-  );
+  const notes = use$(() => eventStore.timeline(ENTRY_FILTERS), []);
 
-  return useMemo(() => {
-    return (notes ?? [])
-      .filter((note) => note.created_at <= CONTEST_UNTIL)
-      .filter((note) => !EXCLUDED_AUTHOR_PUBKEYS.has(note.pubkey))
-      .filter((note) => !EXCLUDED_ENTRY_IDS.has(note.id))
-      .filter((note) => !hasVideo(note))
-      .map(toSubmission)
-      .filter((submission) => submission.images.length > 0)
-      .sort((a, b) => b.createdAt - a.createdAt);
-  }, [notes]);
+  return useMemo(
+    () =>
+      (notes ?? [])
+        .filter((note) => isEntry(note, LEGACY_CONTEST))
+        .map(toSubmission)
+        .sort((a, b) => b.createdAt - a.createdAt),
+    [notes],
+  );
 }
 
 /** True while entry notes are still syncing from relays. */
