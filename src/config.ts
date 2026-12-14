@@ -119,3 +119,6 @@ export const CONTEST = {
   minRating: 1,
   maxRating: 5,
 };
+
+/** The contest the legacy app shows until it reads contests from the route. */
+export { sec08 as LEGACY_CONTEST } from "./contests/sec-08";

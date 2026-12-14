@@ -9,18 +9,15 @@ import {
   EXCLUDED_ENTRY_IDS,
   JUDGE_PUBKEYS,
   JUDGE_SET,
+  LEGACY_CONTEST,
   RATING_NAMESPACE,
 } from "./config";
-import { scoreSubmissions } from "./ratings";
+import { rankSubmissions, scoreSubmissions, type Ranked } from "./core/ratings";
 import { hasVideo } from "./core/media";
 import { toSubmission } from "./core/entries";
 import type { Submission, SubmissionScore } from "./types";
 
-export interface RankedSubmission {
-  submission: Submission;
-  score: SubmissionScore;
-  rank: number;
-}
+export type RankedSubmission = Ranked;
 
 /** The currently active account, or undefined when logged out */
 export function useActiveAccount() {
@@ -86,38 +83,7 @@ function useSubmissionScores(): Map<string, SubmissionScore> {
     [],
   );
 
-  return useMemo(() => scoreSubmissions(ratings ?? []), [ratings]);
-}
-
-/** Sort rated entries by average with competition ranks (ties share rank). */
-function sortLeaderboard(
-  submissions: Submission[],
-  scores: Map<string, SubmissionScore>,
-): RankedSubmission[] {
-  const rated = submissions
-    .map((submission) => ({
-      submission,
-      score: scores.get(submission.id) ?? EMPTY_SCORE,
-    }))
-    .filter((item) => item.score.average !== null);
-
-  rated.sort((a, b) => {
-    const avgDiff = b.score.average! - a.score.average!;
-    if (avgDiff !== 0) return avgDiff;
-    const countDiff = b.score.count - a.score.count;
-    if (countDiff !== 0) return countDiff;
-    return b.submission.createdAt - a.submission.createdAt;
-  });
-
-  let rank = 0;
-  let prevAverage: number | null = null;
-  return rated.map((item, index) => {
-    if (item.score.average !== prevAverage) {
-      rank = index + 1;
-      prevAverage = item.score.average;
-    }
-    return { ...item, rank };
-  });
+  return useMemo(() => scoreSubmissions(ratings ?? [], LEGACY_CONTEST), [ratings]);
 }
 
 /** Rated entries sorted by score for the results page. */
@@ -126,7 +92,7 @@ export function useLeaderboard(): { leaderboard: RankedSubmission[]; winners: Ra
   const scores = useSubmissionScores();
 
   return useMemo(() => {
-    const leaderboard = sortLeaderboard(submissions, scores);
+    const leaderboard = rankSubmissions(submissions, scores);
     return {
       leaderboard,
       winners: leaderboard.slice(0, 3),

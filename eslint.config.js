@@ -24,9 +24,9 @@ export default defineConfig([
     },
   },
   {
-    // Legacy files that predate the budgets. The multi-contest rewrite deletes them.
+    // A legacy file that predates the budgets. The multi-contest rewrite replaces it.
     // Do not add files here.
-    files: ['src/hooks.ts', 'src/ratings.ts', 'src/components/Header.tsx'],
+    files: ['src/components/Header.tsx'],
     rules: { 'max-lines': 'off', complexity: 'off' },
   },
 ])
