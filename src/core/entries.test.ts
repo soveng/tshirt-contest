@@ -1,10 +1,10 @@
-import type { NostrEvent } from "nostr-tools";
+import { finalizeEvent, generateSecretKey, getPublicKey, type NostrEvent } from "nostr-tools";
 import { describe, expect, test } from "vitest";
 
 import { sec09 } from "../contests/sec-09";
 import { OFFICIAL_PUBKEY } from "../contests/shared";
 import type { Contest } from "../contests/types";
-import { deletedIds, entryFilters, isEntry } from "./entries";
+import { entryFilters, isEntry, listSubmissions } from "./entries";
 
 const AUTHOR = "a".repeat(64);
 const IMAGE = "https://img.example/shirt.png";
@@ -77,16 +77,31 @@ describe("window and lists", () => {
   });
 });
 
-describe("deletedIds", () => {
-  const entry = note();
-  const deletion = (pubkey: string) => note({ kind: 5, pubkey, id: "d".repeat(64), tags: [["e", entry.id]] });
+describe("listSubmissions", () => {
+  const authorKey = generateSecretKey();
+  const entry = note({ pubkey: getPublicKey(authorKey) });
+  const deletion = (key: Uint8Array) =>
+    finalizeEvent({ kind: 5, created_at: entry.created_at + 1, tags: [["e", entry.id]], content: "" }, key);
+  const deletedFlags = (deletions: NostrEvent[]) => listSubmissions([entry], deletions, and).map((s) => s.deleted);
 
-  test("returns entries deleted by their author", () => {
-    expect(deletedIds([deletion(AUTHOR)], [entry])).toEqual(new Set([entry.id]));
+  test("keeps an entry its author deleted and marks it", () => {
+    expect(deletedFlags([deletion(authorKey)])).toEqual([true]);
   });
 
   test("ignores a deletion signed by someone else", () => {
-    expect(deletedIds([deletion("b".repeat(64))], [entry]).size).toBe(0);
+    expect(deletedFlags([deletion(generateSecretKey())])).toEqual([false]);
+  });
+
+  test("ignores a deletion whose signature does not match", () => {
+    // JSON drops the cached verification that finalizeEvent attaches, as relay events lack it.
+    const forged = { ...JSON.parse(JSON.stringify(deletion(generateSecretKey()))), pubkey: entry.pubkey };
+    expect(deletedFlags([forged])).toEqual([false]);
+  });
+
+  test("drops notes that are not entries and lists the newest first", () => {
+    const newer = note({ id: "f".repeat(64), created_at: entry.created_at + 1 });
+    const ids = listSubmissions([entry, hashtagOnly, newer], [], and).map((s) => s.id);
+    expect(ids).toEqual([newer.id, entry.id]);
   });
 });
 
