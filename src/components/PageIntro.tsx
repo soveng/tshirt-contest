@@ -1,17 +1,19 @@
 import type { ReactNode } from "react";
 
 import { useContest } from "../app/hooks";
+import { SERIES_NAME } from "../contests/shared";
 
-/** The heading block at the top of the judging and results pages. */
-export function PageIntro({ title, children }: { title: string; children: ReactNode }) {
+/** The soveng.com page hero: red kicker, serif title, dim lead, then any actions. */
+export function PageIntro({ title, lead, children }: { title: string; lead: ReactNode; children?: ReactNode }) {
   const { contest } = useContest();
   return (
-    <section className="page-shell max-w-2xl pt-8 pb-10 sm:pt-12 sm:pb-12">
-      <p className="mb-3 font-mono text-xs tracking-[0.25em] text-flame uppercase">{contest.edition} · Contest</p>
-      <h1 className="font-display text-4xl leading-[0.95] font-extrabold tracking-tight text-neutral-50 sm:text-5xl lg:text-6xl">
-        T-Shirt Design <span className="text-flame">{title}</span>
-      </h1>
+    <header className="mb-16 sm:mb-20">
+      <p className="label text-red normal-case">
+        {contest.edition} / {SERIES_NAME}
+      </p>
+      <h1 className="my-6 text-h1 leading-[0.95] tracking-[-0.045em]">{title}</h1>
+      <p className="max-w-[42ch] text-lead text-dim">{lead}</p>
       {children}
-    </section>
+    </header>
   );
 }

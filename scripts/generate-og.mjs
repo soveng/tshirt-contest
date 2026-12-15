@@ -5,7 +5,7 @@ import sharp from "sharp";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const basePath = join(root, "scripts/og-base.jpg");
-const brandmarkPath = join(root, "public/soveng-brandmark.svg");
+const brandmarkPath = join(root, "public/brandmark.svg");
 const outPath = join(root, "public/og-image.jpg");
 
 const width = 1200;

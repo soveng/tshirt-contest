@@ -15,6 +15,12 @@ export function eventId(ref: string): string {
   throw new Error(`Not an event reference: ${ref}`);
 }
 
+/** Every contest closes at the end of its deadline day here, the last time zone to reach it. IANA names UTC-12 "Etc/GMT+12". */
+export const DEADLINE_TIME_ZONE = "Etc/GMT+12";
+
+/** What every contest is called next to its edition, as in "SEC-09 / T-shirt contest". */
+export const SERIES_NAME = "T-shirt contest";
+
 export const OFFICIAL_PUBKEY = npub("npub1s0veng2gvfwr62acrxhnqexq76sj6ldg3a5t935jy8e6w3shr5vsnwrmq5");
 
 /** The organizer judges but never enters. */

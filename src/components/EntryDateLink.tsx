@@ -1,47 +1,22 @@
 import { nip19 } from "nostr-tools";
 
 import type { Submission } from "../core/entries";
+import { postedDay } from "./format";
+import { ExternalLink } from "./ui";
 
-function formatSubmissionDate(unixSeconds: number): string {
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(unixSeconds * 1000));
-}
-
-export function EntryDateLink({
-  submission,
-  compact = false,
-}: {
-  submission: Submission;
-  compact?: boolean;
-}) {
+/** The posting day, linked to the note on njump, with a mark when the author deleted it. */
+export function EntryDateLink({ submission }: { submission: Submission }) {
   const nevent = nip19.neventEncode({ id: submission.id, author: submission.pubkey });
-
-  const link = (
-    <a
-      href={`https://njump.to/${nevent}`}
-      target="_blank"
-      rel="noreferrer"
-      className={
-        compact
-          ? "inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-muted transition-colors hover:text-flame"
-          : "inline-flex items-baseline gap-1 font-mono text-xs leading-none text-flame/50 transition-colors hover:text-flame sm:text-sm"
-      }
-    >
-      {formatSubmissionDate(submission.createdAt)}
-      <span aria-hidden>↗</span>
-    </a>
-  );
-  if (!submission.deleted) return link;
   return (
-    <span className="inline-flex items-baseline gap-2">
-      {link}
-      <span className="font-mono text-[10px] tracking-wide text-flame-soft uppercase" title="The author deleted this note on Nostr. The archive keeps it.">
-        Deleted by author
-      </span>
+    <span className="label flex shrink-0 flex-wrap justify-end gap-x-3 text-dim">
+      <ExternalLink href={`https://njump.to/${nevent}`} className="hover:text-bone">
+        {postedDay(submission.createdAt)}
+      </ExternalLink>
+      {submission.deleted && (
+        <span className="text-red" title="The author deleted this note on Nostr. The archive keeps it.">
+          Deleted by author
+        </span>
+      )}
     </span>
   );
 }

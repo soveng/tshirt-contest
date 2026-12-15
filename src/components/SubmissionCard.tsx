@@ -1,63 +1,25 @@
 import type { Submission } from "../core/entries";
 import { Author } from "./Author";
 import { EntryCarousel } from "./EntryCarousel";
-import { useEntryCarousel } from "./use-entry-carousel";
 import { EntryDateLink } from "./EntryDateLink";
 import { NoteContent } from "./NoteContent";
 import { RateStars } from "./RateStars";
 
-function JudgeEntryMeta({
-  submission,
-  isJudge,
-  myRating,
-}: {
+/** One entry on the judging page: images on the left, note and stars on the right. */
+export function SubmissionCard({ submission, isJudge, myRating }: {
   submission: Submission;
   isJudge: boolean;
   myRating: number | undefined;
 }) {
   return (
-    <div className="flex w-full min-w-0 flex-col items-start gap-4">
-      <EntryDateLink submission={submission} />
-      <Author pubkey={submission.pubkey} size={32} />
-      {submission.content && <NoteContent content={submission.content} maxLength={400} />}
-      {isJudge && <RateStars submission={submission} myRating={myRating} size={28} />}
-    </div>
-  );
-}
-
-export function SubmissionCard({
-  submission,
-  index,
-  isJudge,
-  myRating,
-}: {
-  submission: Submission;
-  index: number;
-  isJudge: boolean;
-  myRating: number | undefined;
-}) {
-  const { rootRef, active, image, hasCarousel, showSlide } = useEntryCarousel(submission);
-
-  return (
-    <article
-      ref={rootRef}
-      style={{ animationDelay: `${Math.min(index, 12) * 45}ms` }}
-      className="min-w-0 animate-[pop_0.4s_ease-out_both] lg:grid lg:grid-cols-[minmax(0,1fr)_min(17rem,32%)] lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,1fr)_min(20rem,28%)] xl:gap-10"
-    >
-      <div className="relative min-w-0 overflow-hidden rounded-xl border border-edge bg-ink">
-        <EntryCarousel
-          submission={submission}
-          active={active}
-          image={image}
-          hasCarousel={hasCarousel}
-          showSlide={showSlide}
-          imageClassName="block w-full"
-        />
+    <article className="grid gap-6 border-t border-line-strong pt-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
+      <EntryCarousel submission={submission} className="border border-line" />
+      <div className="flex min-w-0 flex-col items-start gap-5 lg:sticky lg:top-28 lg:self-start">
+        <EntryDateLink submission={submission} />
+        <Author pubkey={submission.pubkey} size={32} />
+        <NoteContent content={submission.content} maxLength={400} />
+        {isJudge && <RateStars submission={submission} myRating={myRating} size={28} />}
       </div>
-
-      <aside className="mt-4 min-w-0 lg:sticky lg:top-20 lg:mt-0 lg:pt-1">
-        <JudgeEntryMeta submission={submission} isJudge={isJudge} myRating={myRating} />
-      </aside>
     </article>
   );
 }

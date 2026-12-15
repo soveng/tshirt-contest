@@ -7,7 +7,7 @@ import { imageSources } from "../core/media";
 export function useEntryCarousel(submission: Submission) {
   const { media } = useContest();
   const [active, setActive] = useState(0);
-  const rootRef = useRef<HTMLElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   // isEntry requires an image, so every submission has at least one.
   const image = submission.images[active];
   const hasCarousel = submission.images.length > 1;
