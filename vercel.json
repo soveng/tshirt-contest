@@ -1,4 +1,18 @@
 {
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "tshirt.sovereignengineering.io" }],
+      "destination": "https://tshirt.soveng.com/sec-08",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "tshirt.sovereignengineering.io" }],
+      "destination": "https://tshirt.soveng.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/:contest(sec-\\d+)/:path*", "destination": "/:contest/index.html" },
     { "source": "/:page(judges|results)", "destination": "/:page/index.html" },
