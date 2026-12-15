@@ -12,6 +12,8 @@ Add a row before using a new tool.
 | Image resizing, OG images | sharp | npm dev dependency | scripts | chosen |
 | Social preview artwork | Image generation | built-in tool | design | chosen |
 | Unit tests | Vitest | npm dev dependency | checks | chosen |
+| DOM interaction tests | Happy DOM | npm dev dependency | checks | chosen |
+| Viewport and interaction checks | Playwright with local Chrome | cached npm package, one-off | checks | chosen |
 | Run TypeScript scripts | tsx | npm dev dependency | scripts | chosen |
 | Lint, file size, complexity | ESLint with typescript-eslint | npm dev dependency | checks | chosen |
 | Repeated code | jscpd | npm dev dependency | checks | chosen |

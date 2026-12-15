@@ -1,9 +1,10 @@
 import { Link, NavLink } from "react-router-dom";
 
-import { useContest } from "../app/hooks";
+import { useContest, useSubmissions } from "../app/hooks";
 import { CONTESTS } from "../contests";
 import { SERIES_NAME } from "../contests/shared";
 import { ExternalLink } from "./ui";
+import { entryCount } from "./format";
 
 const LINK = "py-2.5 underline-offset-6 hover:underline";
 const linkClass = ({ isActive }: { isActive: boolean }) => (isActive ? `${LINK} underline` : LINK);
@@ -13,6 +14,7 @@ const GAP = "gap-x-[clamp(14px,3vw,48px)]";
 /** The soveng.com content-page nav, scoped to one contest. */
 export function Header() {
   const { contest, phase } = useContest();
+  const count = useSubmissions().length;
   const base = `/${contest.id}`;
   return (
     <header className="label sticky top-0 z-30 flex min-h-[72px] flex-wrap items-center justify-between gap-x-5 border-b border-line bg-ink px-[max(16px,2.5vw)] py-3 max-[720px]:text-[11px] max-[720px]:tracking-[0.03em]">
@@ -26,7 +28,7 @@ export function Header() {
       </Link>
       <div className={`flex flex-wrap items-center ${GAP}`}>
         <nav aria-label="Pages" className={`flex ${GAP}`}>
-          <NavLink to={base} end className={linkClass}>Gallery</NavLink>
+          <NavLink to={base} end className={linkClass} aria-label={`Gallery, ${entryCount(count)}`}>Gallery <span className="text-dim">{count}</span></NavLink>
           <NavLink to={`${base}/results`} className={linkClass}>Results</NavLink>
           <NavLink to={`${base}/judges`} className={linkClass}>Judging</NavLink>
         </nav>

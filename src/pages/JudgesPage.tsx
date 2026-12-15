@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { useActiveAccount, useIsJudge, useScores, useSubmissions } from "../app/hooks";
+import { useActiveAccount, useContest, useIsJudge, useScores, useSubmissions } from "../app/hooks";
 import { EmptyState } from "../components/EmptyState";
 import { LoadGate } from "../components/LoadingState";
 import { LoginButton } from "../components/LoginButton";
@@ -11,6 +11,7 @@ import { Toggle } from "../components/ui";
 type Filter = "all" | "unrated" | "rated";
 
 export function JudgesPage() {
+  const { phase } = useContest();
   const account = useActiveAccount();
   const isJudge = useIsJudge();
   const submissions = useSubmissions();
@@ -31,7 +32,7 @@ export function JudgesPage() {
 
   return (
     <>
-      <PageIntro title="Judging" lead="Judges rate each entry from one to five stars. Each rating is a signed Nostr event.">
+      <PageIntro title="Judging" lead={`Ratings are public, signed Nostr events. ${phase === "final" ? "This contest is final. Ratings are read-only." : "Judges rate each entry from one to five stars."}`}>
         <LoginButton />
       </PageIntro>
       {isJudge && (

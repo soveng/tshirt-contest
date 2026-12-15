@@ -1,10 +1,11 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 
 import { useContest, useSubmissions } from "../app/hooks";
 import type { ContestData } from "../app/hooks";
+import { randomGalleryOrder } from "../app/gallery-order";
 import { EmptyState } from "../components/EmptyState";
-import { deadlineDay } from "../components/format";
+import { deadlineDay, entryCount } from "../components/format";
 import { GalleryCard } from "../components/GalleryCard";
 import { LoadGate } from "../components/LoadingState";
 import { PageIntro } from "../components/PageIntro";
@@ -43,18 +44,15 @@ export function GalleryPage() {
   const data = useContest();
   const submissions = useSubmissions();
   const [sort, setSort] = useState<Sort>("newest");
-  const [seed, setSeed] = useState(0);
-
-  const ordered = useMemo(() => {
-    if (sort === "oldest") return [...submissions].reverse();
-    if (sort === "random") return shuffle(submissions);
-    return submissions;
-    // seed forces a reshuffle when Random is picked again
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [submissions, sort, seed]);
+  const [randomIds, setRandomIds] = useState<string[]>([]);
+  const ordered = sort === "oldest" ? [...submissions].reverse()
+    : sort === "random" ? randomGalleryOrder(submissions, randomIds) : submissions;
+  if (sort === "random" && ordered.length > randomIds.length) {
+    setRandomIds(ordered.map((s) => s.id));
+  }
 
   function pickSort(next: Sort) {
-    if (next === "random") setSeed((s) => s + 1);
+    if (next === "random") setRandomIds(shuffle(submissions).map((s) => s.id));
     setSort(next);
   }
 
@@ -69,7 +67,7 @@ export function GalleryPage() {
         )}
       </PageIntro>
       <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4 border-t border-line pt-6">
-        <Meta>{submissions.length === 1 ? "1 entry" : `${submissions.length} entries`}</Meta>
+        <Meta>{entryCount(submissions.length)}</Meta>
         <Toggle options={SORTS} value={sort} onChange={pickSort} />
       </div>
       <LoadGate empty={<EmptyState>{data.phase === "open" ? `No entries yet. ${howToEnter(data)}` : "No entries."}</EmptyState>} isEmpty={submissions.length === 0}>
