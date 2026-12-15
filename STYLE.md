@@ -7,7 +7,7 @@ TypeScript, React 19 and Tailwind 4. ESLint and the TypeScript compiler settle f
 | Thing | Rule | Example |
 | --- | --- | --- |
 | React component files | PascalCase, one component per file | `GalleryCard.tsx` |
-| Other files | lowercase kebab-case | `entries.ts`, `generate-og.mjs` |
+| Other files | lowercase kebab-case | `entries.ts`, `generate-og.ts` |
 | Functions, variables | camelCase, named for what they are | `scoreSubmissions` |
 | Predicates | read as a question | `isEntry`, `hasHashtag` |
 | Constants | `SCREAMING_SNAKE_CASE` for module-level fixed values | `RELAYS` |
