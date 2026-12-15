@@ -33,7 +33,7 @@ Every merge to `master` deploys to production, so each PR must leave the site wo
 | Prose or guidance | Verify every claim, link, path and command. |
 | Behavior | A test that fails before the fix and passes after. Confirm the test ran. `npm run check`. |
 | Dependency | Inspect the lockfile diff. Add or update the row in TOOLS.md. `npm run check`. |
-| Contest data | Run `npm run snapshot -- <id>` and `npm run media -- <id>` twice. The second runs leave no diff. Originals go to `$MEDIA_ORIGINALS_DIR`, by default `../tshirt-contest-archive/originals`, outside the repo. |
+| Contest data | Run `npm run snapshot -- <id>` and `npm run media -- <id>` twice. The second runs leave no diff. Originals stay outside the repo, as [README.md](README.md#archive) describes. |
 | UI | Check the page with `npm run dev` at 400px and 1280px wide. |
 
 When the baseline already fails, compare against it and report new failures separately.
