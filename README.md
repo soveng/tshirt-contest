@@ -89,6 +89,8 @@ The Daily snapshot workflow runs at 06:00 UTC and supports manual runs. It snaps
 
 Every push to `master` deploys through the Vercel Git integration. There is no Vercel CLI step.
 
+The old domain, tshirt.sovereignengineering.io, redirects permanently to tshirt.soveng.com through `vercel.json`. Its root goes to `/sec-08`, the contest it served.
+
 ## Link previews
 
 `npm run build` writes static title, description, canonical and social tags for each contest. The root previews the current contest; `/judges` and `/results` keep the SEC-08 preview (`LEGACY_CONTEST_ID`). Public URLs use `https://tshirt.soveng.com`, or `VITE_SITE_URL` when set.
