@@ -10,6 +10,7 @@ Add a row before using a new tool.
 | Nostr store, relays, accounts, rendering | applesauce (core, relay, loaders, accounts, content, react) | npm dependency | app, scripts | chosen |
 | Nostr encoding and signatures | nostr-tools | npm dependency | app, scripts | chosen |
 | Image resizing, OG images | sharp | npm dev dependency | scripts | chosen |
+| Social preview artwork | Image generation | built-in tool | design | chosen |
 | Unit tests | Vitest | npm dev dependency | checks | chosen |
 | Run TypeScript scripts | tsx | npm dev dependency | scripts | chosen |
 | Lint, file size, complexity | ESLint with typescript-eslint | npm dev dependency | checks | chosen |
