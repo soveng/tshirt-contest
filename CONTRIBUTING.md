@@ -33,7 +33,7 @@ Every merge to `master` deploys to production, so each PR must leave the site wo
 | Prose or guidance | Verify every claim, link, path and command. |
 | Behavior | A test that fails before the fix and passes after. Confirm the test ran. `npm run check`. |
 | Dependency | Inspect the lockfile diff. Add or update the row in TOOLS.md. `npm run check`. |
-| Contest data | Run `npm run snapshot -- <id>` and `npm run media -- <id>` twice. The second runs leave no diff. Originals stay outside the repo, as [README.md](README.md#archive) describes. |
+| Contest data | Run `npm run snapshot -- <id>` and `npm run media -- <id>` twice. The second runs leave no diff. Originals stay outside the repo, as [docs/archive.md](docs/archive.md#archive) describes. |
 | UI | Check the page with `npm run dev` at 400px and 1280px wide. |
 
 When the baseline already fails, compare against it and report new failures separately.
@@ -59,6 +59,8 @@ Each subject has one authoritative file. Link to it instead of copying.
 | Subject | File |
 | --- | --- |
 | What the app is and how to run it | README.md |
+| Running a contest | docs/contests.md |
+| Archive, deploy and preview cards | docs/archive.md |
 | Agent rules and process | AGENTS.md |
 | Contribution policy | CONTRIBUTING.md |
 | Code conventions | STYLE.md |
