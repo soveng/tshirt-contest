@@ -1,4 +1,4 @@
-import type { Filter, NostrEvent } from "nostr-tools";
+import { verifyEvent, type Filter, type NostrEvent } from "nostr-tools";
 
 import { OFFICIAL_PUBKEY } from "../contests/shared";
 import type { Contest } from "../contests/types";
@@ -10,6 +10,8 @@ export interface Submission {
   createdAt: number;
   content: string;
   images: string[];
+  /** True when the author published a kind 5 for it. The entry stays in the record. */
+  deleted: boolean;
   event: NostrEvent;
 }
 
@@ -44,7 +46,7 @@ export function isEntry(event: NostrEvent, c: Contest): boolean {
   return event.kind === 1 && isEligible(event, c) && ruled && extractImages(event).length > 0 && !hasVideo(event);
 }
 
-export function toSubmission(event: NostrEvent): Submission {
+export function toSubmission(event: NostrEvent, deleted: boolean): Submission {
   const images = extractImages(event);
   return {
     id: event.id,
@@ -52,6 +54,7 @@ export function toSubmission(event: NostrEvent): Submission {
     createdAt: event.created_at,
     content: cleanContent(event.content, images),
     images,
+    deleted,
     event,
   };
 }
@@ -67,11 +70,18 @@ export function entryFilters(c: Contest): Filter[] {
   return filters;
 }
 
-/** Ids of entries removed by a kind 5 that their own author signed. */
-export function deletedIds(deletions: NostrEvent[], entries: NostrEvent[]): Set<string> {
+/** Ids of entries that a kind 5 signed by their own author points at. Live deletions arrive unverified. */
+function deletedIds(deletions: NostrEvent[], entries: NostrEvent[]): Set<string> {
   const authors = new Map(entries.map((e) => [e.id, e.pubkey]));
   const deleted = deletions
-    .filter((d) => d.kind === 5)
+    .filter((d) => d.kind === 5 && verifyEvent(d))
     .flatMap((d) => d.tags.filter((t) => t[0] === "e" && authors.get(t[1]) === d.pubkey).map((t) => t[1]));
   return new Set(deleted);
+}
+
+/** The notes that are entries, newest first, with author deletions marked. */
+export function listSubmissions(notes: NostrEvent[], deletions: NostrEvent[], c: Contest): Submission[] {
+  const entries = notes.filter((e) => isEntry(e, c));
+  const deleted = deletedIds(deletions, entries);
+  return entries.map((e) => toSubmission(e, deleted.has(e.id))).sort((a, b) => b.createdAt - a.createdAt);
 }

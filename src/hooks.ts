@@ -10,7 +10,7 @@ import {
   RATING_NAMESPACE,
 } from "./config";
 import { rankSubmissions, scoreSubmissions, type Ranked } from "./core/ratings";
-import { isEntry, toSubmission } from "./core/entries";
+import { listSubmissions } from "./core/entries";
 import type { Submission, SubmissionScore } from "./types";
 
 export type RankedSubmission = Ranked;
@@ -35,14 +35,7 @@ export function useProfile(pubkey: string | undefined) {
 export function useSubmissions(): Submission[] {
   const notes = use$(() => eventStore.timeline(ENTRY_FILTERS), []);
 
-  return useMemo(
-    () =>
-      (notes ?? [])
-        .filter((note) => isEntry(note, LEGACY_CONTEST))
-        .map(toSubmission)
-        .sort((a, b) => b.createdAt - a.createdAt),
-    [notes],
-  );
+  return useMemo(() => listSubmissions(notes ?? [], [], LEGACY_CONTEST), [notes]);
 }
 
 /** True while entry notes are still syncing from relays. */
