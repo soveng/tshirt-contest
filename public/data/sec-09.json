@@ -123,6 +123,62 @@
       ],
       "content": "ROUND TRIP   /   SEC-09\n\nYou’re in the lunch queue in Madeira. The shirt in front of you has a puzzle. Start at A, trace every blue link once and get back to A.\n\nNine peers for the ninth cohort. Twenty-one hops for 21 Days of FIPS.\n\nStuck? Say hello. The person wearing it has one working route printed on their chest.\n\nTwo spot inks on natural cotton. My second #SovEng design for nostr:npub1s0veng2gvfwr62acrxhnqexq76sj6ldg3a5t935jy8e6w3shr5vsnwrmq5\n\nhttps://blossom.primal.net/f91f4fc741ce21a84c16c0670e62105ae9e62968b7143cc8588c515b66f1957a.png\nhttps://blossom.primal.net/4490834f1f3b9566b7761d1b54bd5662e77a9c27cbcfb5da3a718f53e284f18a.png",
       "sig": "10767ba942f84a77771f7c273d7ef3dbc075ead512ab3ebafe5a701bc9a96409cc08ad648d9325b97cf6b374baf8e2a583feed1be76c61eac138d874a305f414"
+    },
+    {
+      "id": "342db49be5ccf37a6e17a3fe4c0760bec20d971ae41d33c7af4ba69812ee8629",
+      "pubkey": "28f537044564f97d8af238113ba3013f46bdea55a1cb805b9240238ff1b11c78",
+      "created_at": 1797294031,
+      "kind": 1,
+      "tags": [
+        [
+          "t",
+          "SovEng"
+        ],
+        [
+          "p",
+          "83d999a148625c3d2bb819af3064c0f6a12d7da88f68b2c69221f3a746171d19",
+          "",
+          "mention"
+        ],
+        [
+          "imeta",
+          "url https://nostr.download/770704ff32db159fbe3f134da69195e97e21c6feab998ccc0b14d37a41605aa9.png",
+          "m image/png",
+          "dim 1760x1440",
+          "x 770704ff32db159fbe3f134da69195e97e21c6feab998ccc0b14d37a41605aa9",
+          "alt A grinning snail carries an orange envelope in its spiraling teal shell below Madeira’s mountains and a rising sun. The natural cotton shirt reads NEXT HOP, HIGH LATENCY CLUB and SEC-09 • FIPS • MADEIRA."
+        ]
+      ],
+      "content": "Meet the slowest peer in Madeira. He carries one packet, knows two neighbors, and insists the scenic route is optimal.\n\nNEXT HOP — High Latency Club. Three inks on natural cotton for SEC-09. #SovEng\n\nDrawn with AI-assisted Python code. Print-ready SVG available.\n\nnostr:npub1s0veng2gvfwr62acrxhnqexq76sj6ldg3a5t935jy8e6w3shr5vsnwrmq5\nhttps://nostr.download/770704ff32db159fbe3f134da69195e97e21c6feab998ccc0b14d37a41605aa9.png",
+      "sig": "bbd9f7212c33fd721b65873f4dd31555fc004c03edaa1b36893dc9c7c7458dbc41b0e87962e4ffc028acf4871312ff8f6cffd6896e0806606b6577755f92058b"
+    },
+    {
+      "id": "186c5a83e36378f0079ef19ed966787f548c40301e3c09130dccbdb6f04d20f6",
+      "pubkey": "28f537044564f97d8af238113ba3013f46bdea55a1cb805b9240238ff1b11c78",
+      "created_at": 1797294067,
+      "kind": 1,
+      "tags": [
+        [
+          "t",
+          "SovEng"
+        ],
+        [
+          "p",
+          "83d999a148625c3d2bb819af3064c0f6a12d7da88f68b2c69221f3a746171d19",
+          "",
+          "mention"
+        ],
+        [
+          "imeta",
+          "url https://nostr.download/fd983704fdcf575937e5274e5be13cb23818b190b036e7041b94d8b2a9293159.png",
+          "m image/png",
+          "dim 1760x1440",
+          "x fd983704fdcf575937e5274e5be13cb23818b190b036e7041b94d8b2a9293159",
+          "alt A cobalt lighthouse badge on a pale blue shirt. Three light pulses on either side of the tower shine above four gulls and rolling waves. The rim reads PEER TO PIER and SEC-09 FIPS MADEIRA."
+        ]
+      ],
+      "content": "PEER TO PIER. On Madeira, even the lighthouse is looking for peers. Three pulses to port, three to starboard. One cobalt screen on mist-blue cotton for SEC-09. #SovEng\n\nDrawn with AI-assisted Python code. Print-ready SVG available.\n\nnostr:npub1s0veng2gvfwr62acrxhnqexq76sj6ldg3a5t935jy8e6w3shr5vsnwrmq5\nhttps://nostr.download/fd983704fdcf575937e5274e5be13cb23818b190b036e7041b94d8b2a9293159.png",
+      "sig": "526e843d86f78a3611754e825410eb4efac3ac4f501a0bf263213470136ac9169d6defefa628dcb2a310771792500779290d7226c504f96ce307ff88f5cf3f67"
     }
   ],
   "ratings": [],
@@ -228,6 +284,20 @@
       "thumb": "/media/f91f4fc741ce21a84c16c0670e62105ae9e62968b7143cc8588c515b66f1957a-thumb.webp",
       "width": 1600,
       "height": 1084
+    },
+    "https://nostr.download/770704ff32db159fbe3f134da69195e97e21c6feab998ccc0b14d37a41605aa9.png": {
+      "sha256": "770704ff32db159fbe3f134da69195e97e21c6feab998ccc0b14d37a41605aa9",
+      "full": "/media/770704ff32db159fbe3f134da69195e97e21c6feab998ccc0b14d37a41605aa9.webp",
+      "thumb": "/media/770704ff32db159fbe3f134da69195e97e21c6feab998ccc0b14d37a41605aa9-thumb.webp",
+      "width": 1600,
+      "height": 1309
+    },
+    "https://nostr.download/fd983704fdcf575937e5274e5be13cb23818b190b036e7041b94d8b2a9293159.png": {
+      "sha256": "fd983704fdcf575937e5274e5be13cb23818b190b036e7041b94d8b2a9293159",
+      "full": "/media/fd983704fdcf575937e5274e5be13cb23818b190b036e7041b94d8b2a9293159.webp",
+      "thumb": "/media/fd983704fdcf575937e5274e5be13cb23818b190b036e7041b94d8b2a9293159-thumb.webp",
+      "width": 1600,
+      "height": 1309
     }
   }
 }
