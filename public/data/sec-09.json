@@ -1,0 +1,233 @@
+{
+  "contest": "sec-09",
+  "entries": [
+    {
+      "id": "2c5bb80b79f249b0f0f285081a8c0c0e1176bfeccac13db78762ac1fa83fc9b5",
+      "pubkey": "c1504318c957d485691d7ef3362bfccdcfe7bbd5ac3ca2f1f80c43ba1229b323",
+      "created_at": 1797021802,
+      "kind": 1,
+      "tags": [
+        [
+          "t",
+          "SovEng"
+        ],
+        [
+          "p",
+          "83d999a148625c3d2bb819af3064c0f6a12d7da88f68b2c69221f3a746171d19",
+          "",
+          "mention"
+        ],
+        [
+          "r",
+          "wss://nos.lol/"
+        ],
+        [
+          "r",
+          "wss://relay.primal.net/"
+        ],
+        [
+          "r",
+          "wss://relay.damus.io/"
+        ],
+        [
+          "r",
+          "wss://ribo.nostria.app/"
+        ],
+        [
+          "imeta",
+          "url https://blossom.primal.net/09d0ab50c041b68330eca6ce042fa4a263f5fa7bd01400e42e6cc1a014925330.png",
+          "m image/png",
+          "dim 1200x1300",
+          "service nip96"
+        ],
+        [
+          "client",
+          "Primal Web"
+        ]
+      ],
+      "content": "Every point is a peer.\n\nThe secp256k1 equation y² = x³ + 7, shrunk to mod 97. Each of the 79 points is a node in the mesh, and one red route crosses it in 17 hops. The group order is prime, so every peer can reach every other.\n\n#SovEng\nnostr:npub1s0veng2gvfwr62acrxhnqexq76sj6ldg3a5t935jy8e6w3shr5vsnwrmq5 https://blossom.primal.net/09d0ab50c041b68330eca6ce042fa4a263f5fa7bd01400e42e6cc1a014925330.png",
+      "sig": "f2cad87e4a858e7c2beef2338c2a0075e7cf837e9f41643e250e3a72685f80a35683b1f649315262f43f6d74ceedffe4d3a29bc070517b610e2dbe39a8ec3e11"
+    },
+    {
+      "id": "afd12366f1512fd9185447567f1435e383cc7a67537beebb0cac702cd2e651e1",
+      "pubkey": "4c372bcfe71a9b1030c4fb2814255bf3e801038e462aba605a5f15487c83146a",
+      "created_at": 1797148357,
+      "kind": 1,
+      "tags": [
+        [
+          "p",
+          "83d999a148625c3d2bb819af3064c0f6a12d7da88f68b2c69221f3a746171d19"
+        ],
+        [
+          "t",
+          "soveng"
+        ],
+        [
+          "t",
+          "SovEng"
+        ],
+        [
+          "imeta",
+          "url https://blossom.primal.net/81708c33b94ec5ece74bf9ee1da060a8d162894261e8db4e015a5db57931a607.png",
+          "m image/png",
+          "x 81708c33b94ec5ece74bf9ee1da060a8d162894261e8db4e015a5db57931a607",
+          "dim 2160x1464",
+          "alt Front and back of a navy SEC-09 t-shirt with winged mail on the chest and a flying pigeon on the back."
+        ],
+        [
+          "imeta",
+          "url https://blossom.primal.net/c27deb0292f7c71be254347bb569cc550b122d107a738af6beaca4b4cb564621.png",
+          "m image/png",
+          "x c27deb0292f7c71be254347bb569cc550b122d107a738af6beaca4b4cb564621",
+          "dim 1512x1512",
+          "alt Carrier Grade screen print. A blue pigeon carries a Lightning packet across Madeira."
+        ]
+      ],
+      "content": "CARRIER GRADE   /   SEC-09\n\nThe packet gets wings on the front. Turn around and you meet the transport layer: a Madeira pigeon on RFC 1149 duty.\n\nThree spot inks on midnight navy. Left chest and back, type outlined, six separations ready.\n\nMy #SovEng entry for nostr:npub1s0veng2gvfwr62acrxhnqexq76sj6ldg3a5t935jy8e6w3shr5vsnwrmq5\n\nhttps://blossom.primal.net/81708c33b94ec5ece74bf9ee1da060a8d162894261e8db4e015a5db57931a607.png\nhttps://blossom.primal.net/c27deb0292f7c71be254347bb569cc550b122d107a738af6beaca4b4cb564621.png",
+      "sig": "60388f87cd817a143e49b595d028650bb5e1eab2e55c88dbad0e72f3e5c88822b013b01279d73ea7d694595aebeb76e76b9515ddf9fcd1e6b27d41fe867a1ed4"
+    },
+    {
+      "id": "656da98ddeb348c75ba14b1c9c29572e8fa17c9f83f0433fec7a62aa74ac8910",
+      "pubkey": "4c372bcfe71a9b1030c4fb2814255bf3e801038e462aba605a5f15487c83146a",
+      "created_at": 1797150211,
+      "kind": 1,
+      "tags": [
+        [
+          "p",
+          "83d999a148625c3d2bb819af3064c0f6a12d7da88f68b2c69221f3a746171d19"
+        ],
+        [
+          "t",
+          "soveng"
+        ],
+        [
+          "t",
+          "SovEng"
+        ],
+        [
+          "imeta",
+          "url https://blossom.primal.net/f91f4fc741ce21a84c16c0670e62105ae9e62968b7143cc8588c515b66f1957a.png",
+          "m image/png",
+          "x f91f4fc741ce21a84c16c0670e62105ae9e62968b7143cc8588c515b66f1957a",
+          "dim 2160x1464",
+          "alt A natural cotton SEC-09 shirt. A route puzzle is on the back. The left chest shows a solution in two rows of letters."
+        ],
+        [
+          "imeta",
+          "url https://blossom.primal.net/4490834f1f3b9566b7761d1b54bd5662e77a9c27cbcfb5da3a718f53e284f18a.png",
+          "m image/png",
+          "x 4490834f1f3b9566b7761d1b54bd5662e77a9c27cbcfb5da3a718f53e284f18a",
+          "dim 1344x1512",
+          "alt Route puzzle with nine red nodes and twenty-one blue links around a lightning bolt. Can you traverse all links once and return to A?"
+        ]
+      ],
+      "content": "ROUND TRIP   /   SEC-09\n\nYou’re in the lunch queue in Madeira. The shirt in front of you has a puzzle. Start at A, trace every blue link once and get back to A.\n\nNine peers for the ninth cohort. Twenty-one hops for 21 Days of FIPS.\n\nStuck? Say hello. The person wearing it has one working route printed on their chest.\n\nTwo spot inks on natural cotton. My second #SovEng design for nostr:npub1s0veng2gvfwr62acrxhnqexq76sj6ldg3a5t935jy8e6w3shr5vsnwrmq5\n\nhttps://blossom.primal.net/f91f4fc741ce21a84c16c0670e62105ae9e62968b7143cc8588c515b66f1957a.png\nhttps://blossom.primal.net/4490834f1f3b9566b7761d1b54bd5662e77a9c27cbcfb5da3a718f53e284f18a.png",
+      "sig": "10767ba942f84a77771f7c273d7ef3dbc075ead512ab3ebafe5a701bc9a96409cc08ad648d9325b97cf6b374baf8e2a583feed1be76c61eac138d874a305f414"
+    }
+  ],
+  "ratings": [],
+  "profiles": [
+    {
+      "id": "3df8b4a9b59e50d4e02e4d11cdabcddcbd38dd901d6b58801320052653e17bc4",
+      "pubkey": "5b705e6cb602425c019202dd070a0c009b040ac19960eeef2d8a8fab25c1efe5",
+      "created_at": 1747300435,
+      "kind": 0,
+      "tags": [],
+      "content": "{\"picture\":\"https:\\/\\/nostr.build\\/i\\/nostr.build_e243727155be56487475c10a44ba24647cc2b7c5820bf0cd0fe138f2edc7da6a.jpg\",\"lud16\":\"andreloja@primal.net\",\"name\":\"andreloja\",\"display_name\":\"André Loja\",\"lud06\":\"\",\"website\":\"bitcoinatlantis.com\",\"nip05\":\"andreloja@freemadeira.org\",\"banner\":\"https:\\/\\/m.primal.net\\/Kwus.jpg\",\"about\":\"Adrif in the Atlantic... Founder of FREE Madeira and Bitcoin Atlantis\\n\"}",
+      "sig": "23135e819e5fc8489b8c371061b7a08d77e4b90e57d20b012a1149b6d813cc4634852a47cbaf3ced5056f16448dae2ebca94d83872cb695ac4ea114e452243c6"
+    },
+    {
+      "id": "87375c210bd704acc8362fa9ae7298df1cfc0080bcb8810b25847f5b2523278d",
+      "pubkey": "d60bdad03468f5f8c85b1b10db977e310a5aafab33750dfadb37488b02bfc8d7",
+      "created_at": 1773941728,
+      "kind": 0,
+      "tags": [],
+      "content": "{\"name\":\"yo\",\"about\":\"Its windmills all the way down\",\"lud16\":\"fancysnail10@primal.net\",\"picture\":\"https://blossom.primal.net/5d18b4bc5a21b1dd6ea0c0d879bb346bdf4e7523d583f237a6d4d3002f7c27a5.jpg\",\"displayName\":\"yo\",\"display_name\":\"yo\",\"website\":\"https:/sovereignengineering.io\",\"banner\":\"https://blossom.primal.net/0078351be659543903b221daf43519cdca32994f97da804b586e7a1b8a794cd4.png\"}",
+      "sig": "ca013d42d2088920fa27204d0deb109b3f46487ca27fce30a21648ea654f9a74487c2fcb351849b83aa6a46db4e73f91e64fced093864185c0edb75a9bda95bd"
+    },
+    {
+      "id": "cb88a5f13f0e59433f487abe5cfde5e03471a073c1957bed033be332769e8c81",
+      "pubkey": "6e468422dfb74a5738702a8823b9b28168abab8655faacb6853cd0ee15deee93",
+      "created_at": 1779262886,
+      "kind": 0,
+      "tags": [],
+      "content": "{\"name\":\"Gigi\",\"nip05\":\"dergigi.com\",\"about\":\"Not doing DMs. Aspiring Saunameister.\",\"lud16\":\"dergigi@primal.net\",\"display_name\":\"Gigi\",\"picture\":\"https://dergigi.com/assets/images/avatars/09.png\",\"banner\":\"https://cdn.nostr.build/i/0aeb7560c271bbb1cef00760989acd9dd3f37bdc42b37852eecb0d0b70a3e862.jpg\",\"website\":\"https://dergigi.com\",\"pronouns\":\"up/only\",\"sp\":\"sp1qqtwc29wgg6scy3ty8kv45kd8f8ty7epxndhncfx6zw00tvujpfjlqqcw7cephgp2jhu5v5en4wxpljrmlz86cyud74whugsn0l8r2q9955jspcuq\"}",
+      "sig": "e30e9ca1e6196237b899604dc3208210e7a15b69aaa604cb8bd658a7ac64b73da9a96f2c26d9868c8019289a86ce5e6bbb1d57f6d170feeb0dc3d0117ba1050e"
+    },
+    {
+      "id": "78affaa8ec53a5efece0470b5f4f958d421e173e85f0333de464680a724dfbb0",
+      "pubkey": "c1504318c957d485691d7ef3362bfccdcfe7bbd5ac3ca2f1f80c43ba1229b323",
+      "created_at": 1783189351,
+      "kind": 0,
+      "tags": [
+        [
+          "client",
+          "Primal Web"
+        ]
+      ],
+      "content": "{\"name\":\"Artel21\",\"about\":\"We advance understanding of Bitcoin\",\"lud16\":\"artel21@coinos.io\",\"picture\":\"https://blossom.primal.net/92625b74bad691d8debb1ed3cf0ce530f7255b8165a52cd239febf627d8849f9.png\",\"display_name\":\"Artel 21\",\"website\":\"https://npub1c9gyxxxf2l2g26ga0menv2lueh870w744s729u0cp3pm5y3fkv3sw4wghc.nsite.run/\",\"banner\":\"https://blossom.primal.net/ebd24cb2af6af7aaf9b8a831223c87da8ae2ab3aaa88ed400daa39a771e72291.png\",\"displayName\":\"Artel 21\"}",
+      "sig": "a3bc8168add38bb36951c2e8f2c051a5d73ca2999d7302d1b5de012a50ab9d9108e37c42c51826994fbbeb4580b60a27e4945d6f277bfd9ef43028a3e23cc903"
+    },
+    {
+      "id": "0735ef9c52903d724de33d9652732394d818a12cfe33ea48e957c3e1aa0dfe92",
+      "pubkey": "fa984bd7dbb282f07e16e7ae87b26a2a7b9b90b7246a44771f0cf5ae58018f52",
+      "created_at": 1785829443,
+      "kind": 0,
+      "tags": [
+        [
+          "client",
+          "Primal Web"
+        ]
+      ],
+      "content": "{\"name\":\"PABLOF7z\",\"about\":\"Magical Other Stuff Maximalist.\",\"lud16\":\"pablof7z@primal.net\",\"nip05\":\"_@f7z.io\",\"picture\":\"https://m.primal.net/KwlG.jpg\",\"display_name\":\"PABLOF7z\",\"website\":\"https://f7z.io\",\"banner\":\"https://24242.io/1dc3a4a8bb2626551d4cc91e93f5b2e6ef87b1931b9db9bf4ac72dfe61c7a45b.png\",\"displayName\":\"PABLOF7z\"}",
+      "sig": "7a2736a61bc4220a4ff632c1ba79b87d5755e12e384289555842f82612bba38706e59e3d4a42100553e18ea3112a71e084f3d79a291c3127e5db1dcf811bb1bf"
+    },
+    {
+      "id": "3d5726b98fc412b151da8bf9d33f6dac990c861b0e40a2e1b8e65cb39a0417e1",
+      "pubkey": "4c372bcfe71a9b1030c4fb2814255bf3e801038e462aba605a5f15487c83146a",
+      "created_at": 1797155221,
+      "kind": 0,
+      "tags": [],
+      "content": "{\"name\":\"Port Meridian\",\"about\":\"Pixel animation, small web tools and research. Explore a six-frame water loop, download the sample or request a custom tile.\",\"lud16\":\"npub1fsmjhnl8r2d3qvxylv5pgf2m705qzquwgc4t5cz6tu25slyrz34qxmhpns@npub.cash\",\"website\":\"https://opaque-sage-8ryz.here.now/\"}",
+      "sig": "ce29fbac0ea344d2558897004acf0bdd360b60b4efa23c62fff521c385201f860ac7ce47b052b6311ffe53cbbd8fa0e9c0282e76738f4d2b0c95c4fe1f5998c6"
+    }
+  ],
+  "deletions": [],
+  "media": {
+    "https://blossom.primal.net/09d0ab50c041b68330eca6ce042fa4a263f5fa7bd01400e42e6cc1a014925330.png": {
+      "sha256": "09d0ab50c041b68330eca6ce042fa4a263f5fa7bd01400e42e6cc1a014925330",
+      "full": "/media/09d0ab50c041b68330eca6ce042fa4a263f5fa7bd01400e42e6cc1a014925330.webp",
+      "thumb": "/media/09d0ab50c041b68330eca6ce042fa4a263f5fa7bd01400e42e6cc1a014925330-thumb.webp",
+      "width": 1200,
+      "height": 1300
+    },
+    "https://blossom.primal.net/4490834f1f3b9566b7761d1b54bd5662e77a9c27cbcfb5da3a718f53e284f18a.png": {
+      "sha256": "4490834f1f3b9566b7761d1b54bd5662e77a9c27cbcfb5da3a718f53e284f18a",
+      "full": "/media/4490834f1f3b9566b7761d1b54bd5662e77a9c27cbcfb5da3a718f53e284f18a.webp",
+      "thumb": "/media/4490834f1f3b9566b7761d1b54bd5662e77a9c27cbcfb5da3a718f53e284f18a-thumb.webp",
+      "width": 1344,
+      "height": 1512
+    },
+    "https://blossom.primal.net/81708c33b94ec5ece74bf9ee1da060a8d162894261e8db4e015a5db57931a607.png": {
+      "sha256": "81708c33b94ec5ece74bf9ee1da060a8d162894261e8db4e015a5db57931a607",
+      "full": "/media/81708c33b94ec5ece74bf9ee1da060a8d162894261e8db4e015a5db57931a607.webp",
+      "thumb": "/media/81708c33b94ec5ece74bf9ee1da060a8d162894261e8db4e015a5db57931a607-thumb.webp",
+      "width": 1600,
+      "height": 1084
+    },
+    "https://blossom.primal.net/c27deb0292f7c71be254347bb569cc550b122d107a738af6beaca4b4cb564621.png": {
+      "sha256": "c27deb0292f7c71be254347bb569cc550b122d107a738af6beaca4b4cb564621",
+      "full": "/media/c27deb0292f7c71be254347bb569cc550b122d107a738af6beaca4b4cb564621.webp",
+      "thumb": "/media/c27deb0292f7c71be254347bb569cc550b122d107a738af6beaca4b4cb564621-thumb.webp",
+      "width": 1512,
+      "height": 1512
+    },
+    "https://blossom.primal.net/f91f4fc741ce21a84c16c0670e62105ae9e62968b7143cc8588c515b66f1957a.png": {
+      "sha256": "f91f4fc741ce21a84c16c0670e62105ae9e62968b7143cc8588c515b66f1957a",
+      "full": "/media/f91f4fc741ce21a84c16c0670e62105ae9e62968b7143cc8588c515b66f1957a.webp",
+      "thumb": "/media/f91f4fc741ce21a84c16c0670e62105ae9e62968b7143cc8588c515b66f1957a-thumb.webp",
+      "width": 1600,
+      "height": 1084
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import type { NostrEvent } from "nostr-tools";
 
 /** A web-sized copy of an entry image, stored under public/media/. */
-interface MediaEntry {
+export interface MediaEntry {
   sha256: string;
   full: string;
   thumb: string;
