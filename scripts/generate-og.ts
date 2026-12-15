@@ -18,7 +18,10 @@ const brandmark = await sharp(join(ROOT, "public/brandmark.svg")).resize(44, 51)
 
 await mkdir(OUTPUT, { recursive: true });
 for (const contest of CONTESTS) {
-  const background = await sharp(join(ROOT, "scripts/og-artwork", `${contest.id}.png`)).resize(1200, 630).toBuffer();
+  const artwork = sharp(join(ROOT, contest.previewArtwork));
+  const { width, height } = await artwork.metadata();
+  const fit = width < height ? { fit: "contain" as const, position: "left", background: COLORS.ink } : {};
+  const background = await artwork.resize(1200, 630, fit).png().toBuffer();
   const snapshot: Snapshot = JSON.parse(await readFile(join(ROOT, "public/data", `${contest.id}.json`), "utf8"));
   const entries = validEvents(snapshot.entries);
   const featured = contest.resultsPublished
@@ -26,7 +29,7 @@ for (const contest of CONTESTS) {
       .map(({ submission }) => submission.event)
     : entries;
   const previews = await Promise.all(featured.slice(0, 3).map(async (event, index) => ({
-    input: await sharp(join(ROOT, "public", snapshot.media[extractImages(event)[0]].thumb))
+    input: await sharp(join(ROOT, "public", snapshot.media[contest.previewImages?.[event.id] ?? extractImages(event)[0]].thumb))
       .resize(144, 150, { fit: "contain", background: COLORS.panel }).png().toBuffer(),
     top: 414, left: 680 + index * 166,
   })));

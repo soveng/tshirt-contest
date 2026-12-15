@@ -20,4 +20,8 @@ export interface Contest {
   exclude: string[];
   excludeAuthors: string[];
   resultsPublished: boolean;
+  /** Repository path to this contest's social preview artwork. */
+  previewArtwork: string;
+  /** Entry image URLs chosen for social preview tiles; other entries use their first image. */
+  previewImages?: Record<string, string>;
 }
