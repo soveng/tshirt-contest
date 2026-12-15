@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>How contest data reaches the gallery</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444444"/></marker></defs>
+  <rect width="960" height="530" fill="#f7f4ee"/>
+  <text x="20" y="36" font-size="20" font-weight="700" fill="#080808">How contest data reaches the gallery</text>
+  <text x="20" y="70" font-size="14" font-weight="700" fill="#ed3238">Nostr</text>
+  <text x="290" y="70" font-size="14" font-weight="700" fill="#ed3238">Repository</text>
+  <text x="650" y="70" font-size="14" font-weight="700" fill="#ed3238">Production</text>
+
+  <rect x="20" y="84" width="220" height="70" rx="6" fill="#ffffff" stroke="#444444"/>
+  <text x="32" y="106" font-size="13" font-weight="700" fill="#080808">Relays</text>
+  <text x="32" y="125" font-size="13" fill="#333333">entries, ratings, deletions</text>
+  <text x="32" y="143" font-size="13" fill="#333333">and profiles</text>
+
+  <rect x="50" y="380" width="190" height="52" rx="6" fill="#ffffff" stroke="#444444"/>
+  <text x="62" y="402" font-size="13" font-weight="700" fill="#080808">Judges</text>
+  <text x="62" y="421" font-size="13" fill="#333333">rate on the Judging page</text>
+
+  <rect x="290" y="84" width="290" height="52" rx="6" fill="#eee8dd" stroke="#ed3238"/>
+  <text x="302" y="106" font-size="13" font-weight="700" fill="#080808" font-family="'DM Mono', ui-monospace, monospace">src/contests/</text>
+  <text x="302" y="125" font-size="13" fill="#333333">dates, judges, entry rule, lists</text>
+
+  <rect x="290" y="160" width="290" height="52" rx="6" fill="#ffffff" stroke="#444444"/>
+  <text x="302" y="182" font-size="13" font-weight="700" fill="#080808" font-family="'DM Mono', ui-monospace, monospace">npm run snapshot -- &lt;id&gt;</text>
+  <text x="302" y="201" font-size="13" fill="#333333">writes public/data/&lt;id&gt;.json</text>
+
+  <rect x="290" y="236" width="290" height="52" rx="6" fill="#ffffff" stroke="#444444"/>
+  <text x="302" y="258" font-size="13" font-weight="700" fill="#080808" font-family="'DM Mono', ui-monospace, monospace">npm run media -- &lt;id&gt;</text>
+  <text x="302" y="277" font-size="13" fill="#333333">writes WebP copies to public/media/</text>
+
+  <rect x="290" y="312" width="290" height="52" rx="6" fill="#ffffff" stroke="#444444"/>
+  <text x="302" y="334" font-size="13" font-weight="700" fill="#080808" font-family="'DM Mono', ui-monospace, monospace">npm run generate:og</text>
+  <text x="302" y="353" font-size="13" fill="#333333">writes cards to public/og/</text>
+
+  <rect x="290" y="388" width="290" height="52" rx="6" fill="#ffffff" stroke="#444444"/>
+  <text x="302" y="410" font-size="13" font-weight="700" fill="#080808">Daily snapshot workflow</text>
+  <text x="302" y="429" font-size="13" fill="#333333">snapshot and media for live contests</text>
+
+  <rect x="650" y="160" width="290" height="52" rx="6" fill="#ffffff" stroke="#444444"/>
+  <text x="662" y="182" font-size="13" font-weight="700" fill="#080808" font-family="'DM Mono', ui-monospace, monospace">master</text>
+  <text x="662" y="201" font-size="13" fill="#333333">code and archive in git</text>
+
+  <rect x="650" y="260" width="290" height="52" rx="6" fill="#ffffff" stroke="#444444"/>
+  <text x="662" y="282" font-size="13" font-weight="700" fill="#080808">Vercel build</text>
+  <text x="662" y="301" font-size="13" fill="#333333">static site with per-contest tags</text>
+
+  <rect x="650" y="362" width="290" height="70" rx="6" fill="#eee8dd" stroke="#ed3238"/>
+  <text x="662" y="384" font-size="13" font-weight="700" fill="#080808">Gallery in the browser</text>
+  <text x="662" y="403" font-size="13" fill="#333333">archive first, then live events</text>
+  <text x="662" y="421" font-size="13" fill="#333333">until the contest is final</text>
+
+  <g stroke="#444444" stroke-width="1.5" fill="none">
+    <line x1="240" y1="130" x2="288" y2="178" marker-end="url(#a)"/>
+    <line x1="435" y1="136" x2="435" y2="158" marker-end="url(#a)"/>
+    <line x1="435" y1="212" x2="435" y2="234" marker-end="url(#a)"/>
+    <line x1="435" y1="288" x2="435" y2="310" marker-end="url(#a)"/>
+    <polyline points="580,110 610,110 610,414 580,414"/>
+    <line x1="580" y1="262" x2="610" y2="262"/>
+    <line x1="580" y1="338" x2="610" y2="338"/>
+    <line x1="610" y1="186" x2="648" y2="186" marker-end="url(#a)"/>
+    <line x1="795" y1="212" x2="795" y2="258" marker-end="url(#a)"/>
+    <line x1="795" y1="312" x2="795" y2="360" marker-end="url(#a)"/>
+    <line x1="150" y1="378" x2="150" y2="156" marker-end="url(#a)"/>
+    <polyline points="30,154 30,480 860,480 860,434" marker-end="url(#a)"/>
+  </g>
+  <text x="262" y="140" font-size="12" fill="#333333">read</text>
+  <text x="584" y="102" font-size="12" fill="#333333">commit</text>
+  <text x="803" y="240" font-size="12" fill="#333333">push deploys</text>
+  <text x="160" y="270" font-size="12" fill="#333333">publish ratings</text>
+  <text x="40" y="500" font-size="12" fill="#333333">live events while the contest is open or being judged</text>
+</svg>
