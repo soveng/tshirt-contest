@@ -8,7 +8,7 @@ export const sec08: Contest = {
   briefUrl: "https://sovereignengineering.io/contest",
   announcementId: "2ba7d8b0dfdf550e4a883ac1ac4b1425fa6f514933010a30c1b4e9c79bc536f0",
   opensAt: unix("2026-05-26T00:00:00Z"),
-  // End of June 15 in UTC-12, the last time zone to reach the deadline.
+  // End of June 15 in DEADLINE_TIME_ZONE.
   closesAt: unix("2026-06-16T11:59:59Z"),
   hashtag: "SovEng",
   // The rule the judges saw entries under. Keep it so the archive matches.

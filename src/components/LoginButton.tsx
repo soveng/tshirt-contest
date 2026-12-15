@@ -1,10 +1,12 @@
 import { useState } from "react";
 
-import { loginWithExtension, logout } from "../nostr/client";
 import { useActiveAccount, useIsJudge } from "../app/hooks";
-import { Author, AuthorAvatar } from "./Author";
+import { loginWithExtension, logout } from "../nostr/client";
+import { Author } from "./Author";
+import { BUTTON } from "./ui";
 
-export function LoginButton({ compact = false }: { compact?: boolean }) {
+/** Log in with a NIP-07 extension, or show who is logged in and whether they judge this contest. */
+export function LoginButton() {
   const account = useActiveAccount();
   const isJudge = useIsJudge();
   const [error, setError] = useState<string | null>(null);
@@ -14,50 +16,25 @@ export function LoginButton({ compact = false }: { compact?: boolean }) {
     try {
       await loginWithExtension();
     } catch {
-      setError("No Nostr extension found");
+      setError("No Nostr extension found. Install one such as Alby or nos2x, then try again.");
     }
   }
 
   if (account) {
     return (
-      <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
-        <div className={`flex min-w-0 items-center gap-2 ${compact ? "hidden sm:flex" : "max-w-[42vw] sm:max-w-none"}`}>
-          <Author pubkey={account.pubkey} size={26} />
-          <span
-            className={`hidden rounded-full px-2 py-0.5 font-mono text-[10px] tracking-wide uppercase sm:inline ${
-              isJudge ? "bg-flame/15 text-flame" : "bg-panel-2 text-muted"
-            }`}
-          >
-            {isJudge ? "Judge" : "Spectator"}
-          </span>
-        </div>
-        {compact && (
-          <div className="shrink-0 sm:hidden">
-            <AuthorAvatar pubkey={account.pubkey} size={26} />
-          </div>
-        )}
-        <button
-          type="button"
-          onClick={logout}
-          className="inline-flex shrink-0 cursor-pointer items-center rounded-lg border border-edge px-2 py-2 text-sm leading-none text-muted transition-colors hover:border-neutral-600 hover:text-neutral-200 sm:px-3.5"
-        >
-          <span className="sm:hidden">Out</span>
-          <span className="hidden sm:inline">Sign out</span>
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Author pubkey={account.pubkey} size={32} />
+        <span className={`label ${isJudge ? "text-red" : "text-dim"}`}>{isJudge ? "Judge" : "Not a judge of this contest"}</span>
+        <button type="button" onClick={logout} className="label cursor-pointer text-dim underline underline-offset-6 hover:text-bone">
+          Log out
         </button>
       </div>
     );
   }
-
   return (
-    <div className="flex flex-col items-end gap-1">
-      <button
-        type="button"
-        onClick={connect}
-        className="cursor-pointer rounded-lg bg-flame px-3.5 py-2 text-sm font-semibold leading-none text-ink transition-transform hover:scale-105"
-      >
-        Login to judge
-      </button>
-      {error && <span className="font-mono text-[11px] text-flame-soft">{error}</span>}
+    <div className="mt-8">
+      <button type="button" onClick={connect} className={BUTTON}>Log in to judge</button>
+      {error && <p className="label mt-3 max-w-[42ch] text-red normal-case">{error}</p>}
     </div>
   );
 }

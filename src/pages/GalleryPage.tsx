@@ -1,11 +1,22 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 
-import { useSubmissions } from "../app/hooks";
+import { useContest, useSubmissions } from "../app/hooks";
+import type { ContestData } from "../app/hooks";
 import { EmptyState } from "../components/EmptyState";
+import { deadlineDay } from "../components/format";
 import { GalleryCard } from "../components/GalleryCard";
-import { GallerySkeleton, LoadGate } from "../components/LoadingState";
-import { Header } from "../components/Header";
-import type { SortOption } from "../components/SortMenu";
+import { LoadGate } from "../components/LoadingState";
+import { PageIntro } from "../components/PageIntro";
+import { BUTTON, ExternalLink, Meta, Toggle } from "../components/ui";
+
+type Sort = "newest" | "oldest" | "random";
+
+const SORTS: { value: Sort; label: string }[] = [
+  { value: "newest", label: "Newest" },
+  { value: "oldest", label: "Oldest" },
+  { value: "random", label: "Random" },
+];
 
 function shuffle<T>(items: T[]): T[] {
   const list = [...items];
@@ -16,9 +27,22 @@ function shuffle<T>(items: T[]): T[] {
   return list;
 }
 
+function lead({ contest, phase }: ContestData): ReactNode {
+  const closed = deadlineDay(contest.closesAt);
+  if (phase === "open") return `Every entry posted so far. Submit yours by ${closed}.`;
+  if (phase === "judging") return `Entries closed on ${closed}. The judges are rating them now.`;
+  return `Entries closed on ${closed}. The results are in.`;
+}
+
+function howToEnter({ contest }: ContestData): string {
+  const join = contest.entryRule === "hashtag-and-mention" ? "and" : "or";
+  return `Post a mockup on Nostr with #${contest.hashtag} ${join} tag the Sovereign Engineering account.`;
+}
+
 export function GalleryPage() {
+  const data = useContest();
   const submissions = useSubmissions();
-  const [sort, setSort] = useState<SortOption>("newest");
+  const [sort, setSort] = useState<Sort>("newest");
   const [seed, setSeed] = useState(0);
 
   const ordered = useMemo(() => {
@@ -29,29 +53,32 @@ export function GalleryPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [submissions, sort, seed]);
 
-  function handleSort(next: SortOption) {
+  function pickSort(next: Sort) {
     if (next === "random") setSeed((s) => s + 1);
     setSort(next);
   }
 
   return (
-    <div className="min-h-full">
-      <Header
-        mode="gallery"
-        submissionCount={submissions.length}
-        sort={sort}
-        onSortChange={handleSort}
-      />
-
-      <main className="page-shell pb-16 pt-5 sm:pb-20 sm:pt-6">
-        <LoadGate skeleton={<GallerySkeleton />} empty={<EmptyState />} isEmpty={submissions.length === 0}>
-          <div className="mx-auto max-w-6xl columns-1 gap-5 sm:columns-2">
-            {ordered.map((submission) => (
-              <GalleryCard key={submission.id} submission={submission} />
-            ))}
-          </div>
-        </LoadGate>
-      </main>
-    </div>
+    <>
+      <PageIntro title={data.contest.name} lead={lead(data)}>
+        {data.phase === "open" && (
+          <ExternalLink href={data.contest.briefUrl} className={`${BUTTON} mt-8`}>How to enter</ExternalLink>
+        )}
+        {data.phase === "final" && (
+          <Link to={`/${data.contest.id}/results`} className={`${BUTTON} mt-8`}>See the results</Link>
+        )}
+      </PageIntro>
+      <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4 border-t border-line pt-6">
+        <Meta>{submissions.length === 1 ? "1 entry" : `${submissions.length} entries`}</Meta>
+        <Toggle options={SORTS} value={sort} onChange={pickSort} />
+      </div>
+      <LoadGate empty={<EmptyState>{data.phase === "open" ? `No entries yet. ${howToEnter(data)}` : "No entries."}</EmptyState>} isEmpty={submissions.length === 0}>
+        <div className="columns-1 gap-6 *:mb-10 sm:columns-2 lg:columns-3">
+          {ordered.map((s) => (
+            <GalleryCard key={s.id} submission={s} />
+          ))}
+        </div>
+      </LoadGate>
+    </>
   );
 }
