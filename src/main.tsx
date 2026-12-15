@@ -4,9 +4,7 @@ import { EventStoreProvider } from "applesauce-react/providers";
 
 import "./index.css";
 import App from "./App.tsx";
-import { eventStore, startEntryIngest } from "./nostr";
-
-startEntryIngest();
+import { eventStore } from "./nostr/client";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

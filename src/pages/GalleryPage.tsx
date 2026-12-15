@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 
-import { useEntriesLoading, useSubmissions } from "../hooks";
+import { useSubmissions } from "../app/hooks";
 import { EmptyState } from "../components/EmptyState";
 import { GalleryCard } from "../components/GalleryCard";
-import { GallerySkeleton } from "../components/LoadingState";
+import { GallerySkeleton, LoadGate } from "../components/LoadingState";
 import { Header } from "../components/Header";
 import type { SortOption } from "../components/SortMenu";
 
@@ -18,7 +18,6 @@ function shuffle<T>(items: T[]): T[] {
 
 export function GalleryPage() {
   const submissions = useSubmissions();
-  const loading = useEntriesLoading();
   const [sort, setSort] = useState<SortOption>("newest");
   const [seed, setSeed] = useState(0);
 
@@ -45,17 +44,13 @@ export function GalleryPage() {
       />
 
       <main className="page-shell pb-16 pt-5 sm:pb-20 sm:pt-6">
-        {loading ? (
-          <GallerySkeleton />
-        ) : submissions.length === 0 ? (
-          <EmptyState />
-        ) : (
+        <LoadGate skeleton={<GallerySkeleton />} empty={<EmptyState />} isEmpty={submissions.length === 0}>
           <div className="mx-auto max-w-6xl columns-1 gap-5 sm:columns-2">
             {ordered.map((submission) => (
               <GalleryCard key={submission.id} submission={submission} />
             ))}
           </div>
-        )}
+        </LoadGate>
       </main>
     </div>
   );

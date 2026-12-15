@@ -1,7 +1,7 @@
 import { getDisplayName, getProfilePicture } from "applesauce-core/helpers";
 import { nip19 } from "nostr-tools";
 
-import { useProfile } from "../hooks";
+import { useProfile } from "../app/hooks";
 
 function shortNpub(pubkey: string): string {
   const npub = nip19.npubEncode(pubkey);

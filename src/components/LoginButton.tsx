@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-import { loginWithExtension, logout } from "../nostr";
-import { useActiveAccount, useIsJudge } from "../hooks";
+import { loginWithExtension, logout } from "../nostr/client";
+import { useActiveAccount, useIsJudge } from "../app/hooks";
 import { Author, AuthorAvatar } from "./Author";
 
 export function LoginButton({ compact = false }: { compact?: boolean }) {

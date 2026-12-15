@@ -1,16 +1,10 @@
 import { EventStore } from "applesauce-core";
 import { createEventLoaderForStore } from "applesauce-loaders/loaders";
-import { onlyEvents, RelayPool } from "applesauce-relay";
+import { RelayPool } from "applesauce-relay";
 import { AccountManager } from "applesauce-accounts";
 import { ExtensionAccount, registerCommonAccountTypes } from "applesauce-accounts/accounts";
 
-import {
-  ENTRY_FILTERS,
-  JUDGE_PUBKEYS,
-  LOOKUP_RELAYS,
-  RATING_NAMESPACE,
-  RELAYS,
-} from "./config";
+import { LOOKUP_RELAYS } from "../contests/shared";
 
 /** Single shared event store for the whole app */
 export const eventStore = new EventStore();
@@ -67,28 +61,4 @@ export function logout(): void {
   const active = accounts.active;
   accounts.clearActive();
   if (active) accounts.removeAccount(active);
-}
-
-/** Subscribe to candidate entries. useSubmissions applies the entry rules. */
-export function startEntryIngest(): () => void {
-  const entries = pool
-    .subscription(RELAYS, ENTRY_FILTERS)
-    .pipe(onlyEvents())
-    .subscribe((event) => eventStore.add(event));
-
-  return () => entries.unsubscribe();
-}
-
-/** Load judge rating events — only needed on /judges, not the public gallery. */
-export function startRatingsIngest(): () => void {
-  const ratings = pool
-    .subscription(RELAYS, {
-      kinds: [1985],
-      authors: JUDGE_PUBKEYS,
-      "#L": [RATING_NAMESPACE],
-    })
-    .pipe(onlyEvents())
-    .subscribe((event) => eventStore.add(event));
-
-  return () => ratings.unsubscribe();
 }
