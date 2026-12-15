@@ -1,13 +1,10 @@
-# SovEng T-Shirt Contest — Judging
+# SovEng t-shirt contests
 
-A small web app for judging the [SEC-08 #SovEng t-shirt design contest](https://sovereignengineering.io/contest).
+Browse current and archived [Sovereign Engineering](https://soveng.com) t-shirt contests at [tshirt.soveng.com](https://tshirt.soveng.com).
 
-Entries are pulled from Nostr: a note counts as an entry once the official
-[@SovereignEngineering](https://njump.to/npub1s0veng2gvfwr62acrxhnqexq76sj6ldg3a5t935jy8e6w3shr5vsnwrmq5)
-account replies to it with an acknowledgement. The four contest judges sign in
-with a NIP-07 extension and rate each entry from one to five stars. Ratings are
-published as signed NIP-32 label events, and entries are ranked by their average
-judge score.
+The gallery loads its archive first, then adds live Nostr events for contests that are not final. Contest entry rules live in `src/contests/`.
+
+The four judges sign in with a NIP-07 extension and rate entries from one to five stars. Ratings are public, signed NIP-32 events. Final contests are read-only, and results appear only after `resultsPublished` is enabled. Random gallery order stays fixed until the next click, with new live entries added after the shuffled cards.
 
 Built with [applesauce](https://applesauce.build), React, and Tailwind.
 
@@ -32,6 +29,8 @@ npm run media -- sec-08      # image copies into public/media/
 ```
 
 Each contest's dates, judges, entry rule and rating namespace live in `src/contests/`. Shared relays live in `src/contests/shared.ts`.
+
+The Daily snapshot workflow runs at 06:00 UTC and supports manual runs. It snapshots and copies media for every contest that is not final, runs `npm run check` when the archive changes, then commits changed files under `public/` to `master` using GitHub's built-in token. It needs no added secrets.
 
 ## Link previews
 

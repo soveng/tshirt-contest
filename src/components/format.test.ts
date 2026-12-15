@@ -1,7 +1,11 @@
 import { describe, expect, test } from "vitest";
 
 import { getContest } from "../contests";
-import { deadlineDay, postedDay } from "./format";
+import { deadlineDay, entryCount, postedDay } from "./format";
+
+test.each([[0, "0 entries"], [1, "1 entry"], [2, "2 entries"]] as const)("entry count %i reads %s", (count, expected) => {
+  expect(entryCount(count)).toBe(expected);
+});
 
 describe("deadlineDay", () => {
   test("names the day each contest announced as its deadline", () => {

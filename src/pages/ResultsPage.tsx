@@ -6,17 +6,16 @@ import { ResultsList } from "../components/ResultsList";
 import { WinnersPodium } from "../components/WinnersPodium";
 
 export function ResultsPage() {
-  const { phase } = useContest();
+  const { contest } = useContest();
   const leaderboard = useLeaderboard();
-  const lead =
-    phase === "final"
-      ? "The final ranking, by the average of each judge's latest rating. Equal averages share a place."
-      : "Standings so far, by the average of each judge's latest rating. They change as the judges rate more entries.";
+  if (!contest.resultsPublished) {
+    return <PageIntro title="Results" lead="Results are announced after judging closes." />;
+  }
   const rest = leaderboard.slice(3);
 
   return (
     <>
-      <PageIntro title="Results" lead={lead} />
+      <PageIntro title="Results" lead="The final ranking, by the average of each judge's latest rating. Equal averages share a place." />
       <LoadGate empty={<EmptyState>No ratings yet. Results appear here once the judges start rating entries.</EmptyState>} isEmpty={leaderboard.length === 0}>
         <WinnersPodium items={leaderboard.slice(0, 3)} />
         {rest.length > 0 && (
