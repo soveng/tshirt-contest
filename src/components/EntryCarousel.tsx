@@ -1,4 +1,5 @@
-import type { Submission } from "../types";
+import type { Submission } from "../core/entries";
+import { EntryImage } from "./EntryImage";
 
 export function EntryCarousel({
   submission,
@@ -11,7 +12,7 @@ export function EntryCarousel({
 }: {
   submission: Submission;
   active: number;
-  image: string | null;
+  image: string;
   hasCarousel: boolean;
   showSlide: (next: number) => void;
   imageClassName: string;
@@ -23,19 +24,7 @@ export function EntryCarousel({
 
   return (
     <>
-      {image ? (
-        <img
-          src={image}
-          alt=""
-          loading={hasCarousel ? "eager" : "lazy"}
-          decoding="async"
-          className={imageClassName}
-        />
-      ) : (
-        <p className="px-6 py-16 text-left text-sm break-words text-muted [overflow-wrap:anywhere]">
-          {submission.content.slice(0, 280) || "No preview"}
-        </p>
-      )}
+      <EntryImage key={image} url={image} size="full" className={imageClassName} eager={hasCarousel} />
 
       {count > 1 &&
         (tapToNavigate ? (

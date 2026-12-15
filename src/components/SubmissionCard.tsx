@@ -1,4 +1,4 @@
-import type { RankedSubmission } from "../hooks";
+import type { Submission } from "../core/entries";
 import { Author } from "./Author";
 import { EntryCarousel } from "./EntryCarousel";
 import { useEntryCarousel } from "./use-entry-carousel";
@@ -11,7 +11,7 @@ function JudgeEntryMeta({
   isJudge,
   myRating,
 }: {
-  submission: RankedSubmission["submission"];
+  submission: Submission;
   isJudge: boolean;
   myRating: number | undefined;
 }) {
@@ -26,18 +26,16 @@ function JudgeEntryMeta({
 }
 
 export function SubmissionCard({
-  item,
+  submission,
   index,
   isJudge,
-  viewerPubkey,
+  myRating,
 }: {
-  item: RankedSubmission;
+  submission: Submission;
   index: number;
   isJudge: boolean;
-  viewerPubkey?: string;
+  myRating: number | undefined;
 }) {
-  const { submission, score } = item;
-  const myRating = viewerPubkey ? score.byJudge[viewerPubkey] : undefined;
   const { rootRef, active, image, hasCarousel, showSlide } = useEntryCarousel(submission);
 
   return (

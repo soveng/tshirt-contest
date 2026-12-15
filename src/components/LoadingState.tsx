@@ -1,4 +1,8 @@
-const skeletonHeights = [320, 420, 280, 380, 300, 360];
+import type { ReactNode } from "react";
+
+import { useContest } from "../app/hooks";
+
+const SKELETON_HEIGHTS = [320, 420, 280, 380, 300, 360];
 
 export function GallerySkeleton() {
   return (
@@ -8,7 +12,7 @@ export function GallerySkeleton() {
       aria-busy="true"
       aria-label="Loading submissions"
     >
-      {skeletonHeights.map((height, index) => (
+      {SKELETON_HEIGHTS.map((height, index) => (
         <div
           key={index}
           className="mb-5 break-inside-avoid overflow-hidden rounded-xl border border-edge bg-panel-2 animate-pulse"
@@ -43,4 +47,19 @@ export function JudgesSkeleton() {
       ))}
     </div>
   );
+}
+
+/** The skeleton until the snapshot loads, an error if it fails, then empty or the content. */
+export function LoadGate({ skeleton, empty, isEmpty, children }: {
+  skeleton: ReactNode;
+  empty: ReactNode;
+  isEmpty: boolean;
+  children: ReactNode;
+}) {
+  const { loadState } = useContest();
+  if (loadState === "loading") return skeleton;
+  if (loadState === "error") {
+    return <p className="page-shell max-w-xl py-24 text-neutral-300">Could not load the contest archive. Try reloading the page.</p>;
+  }
+  return isEmpty ? empty : children;
 }

@@ -2,8 +2,7 @@ import { getDisplayName } from "applesauce-core/helpers";
 import type { Mention } from "applesauce-content/nast";
 import { useRenderedContent, type ComponentMap } from "applesauce-react/hooks";
 
-import { SOVENG_TAG_URL } from "../config";
-import { useProfile } from "../hooks";
+import { useProfile } from "../app/hooks";
 
 function pubkeyFromMention(decoded: Mention["decoded"]): string | undefined {
   if (decoded.type === "npub") return decoded.data;
@@ -60,10 +59,9 @@ const components: ComponentMap = {
   mention: ({ node }) => <NostrMention node={node} />,
   hashtag: ({ node }) => {
     const tag = node.hashtag;
-    const href = tag === "soveng" ? SOVENG_TAG_URL : `https://ants.sh/t/${tag}`;
     return (
       <a
-        href={href}
+        href={`https://ants.sh/t/${tag}`}
         target="_blank"
         rel="noreferrer"
         className="break-words font-mono text-neutral-200 underline-offset-4 [overflow-wrap:anywhere] hover:text-flame hover:underline"

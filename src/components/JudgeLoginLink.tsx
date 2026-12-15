@@ -1,21 +1,20 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { useActiveAccount } from "../hooks";
-import { loginWithExtension } from "../nostr";
-
-const navLink =
-  "font-mono text-xs text-muted underline-offset-4 transition-colors hover:text-flame hover:underline sm:text-sm";
+import { useActiveAccount, useContest } from "../app/hooks";
+import { loginWithExtension } from "../nostr/client";
+import { NAV_LINK } from "./HeaderLinks";
 
 export function JudgeLoginLink() {
   const account = useActiveAccount();
   const navigate = useNavigate();
+  const judges = `/${useContest().contest.id}/judges`;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function handleClick() {
     if (account) {
-      navigate("/judges");
+      navigate(judges);
       return;
     }
 
@@ -23,7 +22,7 @@ export function JudgeLoginLink() {
     setError(null);
     try {
       await loginWithExtension();
-      navigate("/judges");
+      navigate(judges);
     } catch {
       setError("No Nostr extension found");
     } finally {
@@ -37,7 +36,7 @@ export function JudgeLoginLink() {
         type="button"
         onClick={handleClick}
         disabled={busy}
-        className={`${navLink} cursor-pointer disabled:cursor-wait disabled:opacity-60`}
+        className={`${NAV_LINK} cursor-pointer disabled:cursor-wait disabled:opacity-60`}
       >
         {busy ? "…" : <><span className="sm:hidden">Judge</span><span className="hidden sm:inline">Login to judge</span></>}
       </button>

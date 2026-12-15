@@ -27,10 +27,4 @@ export default defineConfig([
     files: ['scripts/**/*.ts'],
     languageOptions: { globals: globals.node },
   },
-  {
-    // A legacy file that predates the budgets. The multi-contest rewrite replaces it.
-    // Do not add files here.
-    files: ['src/components/Header.tsx'],
-    rules: { 'max-lines': 'off', complexity: 'off' },
-  },
 ])

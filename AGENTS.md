@@ -16,12 +16,11 @@ Read [README.md](README.md), then [STYLE.md](STYLE.md) and [CONTRIBUTING.md](CON
 | Contest facts (dates, judges, relays, include and exclude lists) | `src/contests/` |
 | Contest rules (entries, ratings, media, snapshots) | Pure functions in `src/core/` |
 | Relay and signer I/O | `src/nostr/` |
+| Contest state for the pages (route, snapshot, live events) | `src/app/` |
 | Archive | `npm run snapshot` and `npm run media`, committed under `public/` |
 | Deploy | Push to `master`. The Vercel Git integration builds it. There is no Vercel CLI. |
 | Local development | `npm run dev` |
 | Styling | Tailwind with the tokens in `src/index.css` |
-
-`src/nostr/` is being introduced. Until it lands, the legacy `src/config.ts`, `src/nostr.ts` and `src/hooks.ts` connect the app to `src/contests/` and `src/core/`.
 
 ## Scope
 
@@ -39,7 +38,8 @@ A case that only might happen gets one line in the PR description and no code.
 - Never skip signature verification for archived events. Use `verifyEvent` from nostr-tools.
 - Never report a publish as successful before a relay accepted it.
 - Never implement cryptography. Use nostr-tools and applesauce.
-- The archive only grows. A snapshot run never removes stored events except through an author-signed deletion.
+- The archive only grows. A snapshot run never removes stored events.
+- An entry its author deletes stays in the archive and the gallery, marked as deleted. Kind 5 events never enter the applesauce event store, because it would drop the entries they point at.
 
 ## Budgets
 
