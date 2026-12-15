@@ -37,4 +37,9 @@ export const sec08: Contest = {
   ].map(eventId),
   excludeAuthors: [ORGANIZER_PUBKEY],
   resultsPublished: true,
+  previewArtwork: "scripts/og-artwork/sec-08.webp",
+  previewImages: {
+    "50cb2eed59b6fecf0c315cdff4ce62503b4ece87a8e7da6e49b088ebfcd18b33":
+      "https://image.nostr.build/77a1d73c39c2011785f8d16bddd3e1c7ff99c4bf6aa275f8965b5249b3b3cd9a.jpg",
+  },
 };

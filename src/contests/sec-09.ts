@@ -18,4 +18,5 @@ export const sec09: Contest = {
   exclude: [],
   excludeAuthors: [ORGANIZER_PUBKEY],
   resultsPublished: false,
+  previewArtwork: "scripts/og-artwork/sec-09.png",
 };
