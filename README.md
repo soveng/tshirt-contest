@@ -30,6 +30,8 @@ npm run media -- sec-08      # image copies into public/media/
 
 Each contest's dates, judges, entry rule and rating namespace live in `src/contests/`. Shared relays live in `src/contests/shared.ts`.
 
+The Daily snapshot workflow runs at 06:00 UTC and supports manual runs. It snapshots and copies media for every contest that is not final, runs `npm run check` when the archive changes, then commits changed files under `public/` to `master` using GitHub's built-in token. It needs no added secrets.
+
 ## Link previews
 
 `npm run build` writes static title, description, canonical and social tags for each contest. The root previews the current contest; `/judges` and `/results` keep the legacy contest preview. Public URLs use `https://tshirt.soveng.com`, or `VITE_SITE_URL` when set.
