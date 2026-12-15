@@ -20,7 +20,8 @@ Add a row before using a new tool.
 | Line budgets | `scripts/budgets.sh` | own | checks | chosen |
 | Contest names and colors in one place | `scripts/guard.sh` | own | checks | chosen |
 | Shell script lint | shellcheck | local install | checks | chosen |
-| Run `npm run check` on pushes and PRs | GitHub Actions | `.github/workflows/ci.yml` | checks | chosen |
+| Run `npm run check` on pushes and PRs, archive live contests daily | GitHub Actions | `.github/workflows/` | checks, archive | chosen |
+| Validate workflow syntax and shell commands | actionlint | local binary, one-off | checks | chosen |
 | Unused files, exports, deps | knip | `npx`, one-off | cleanup | chosen |
 | applesauce docs for agents | applesauce MCP server | `.mcp.json` | docs | chosen |
 | Relay queries by hand | nak | local install | ops | chosen |
