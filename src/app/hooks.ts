@@ -2,7 +2,7 @@ import { createContext, useContext, useMemo } from "react";
 import type { NostrEvent } from "nostr-tools";
 import { use$ } from "applesauce-react/hooks";
 
-import type { Contest } from "../contests/types";
+import type { Contest, Phase } from "../contests/types";
 import { entryFilters, listSubmissions, type Submission } from "../core/entries";
 import type { MediaMap } from "../core/media";
 import { rankSubmissions, scoreSubmissions, type Ranked, type SubmissionScore } from "../core/ratings";
@@ -13,6 +13,7 @@ type LoadState = "loading" | "ready" | "error";
 
 export interface ContestData {
   contest: Contest;
+  phase: Phase;
   loadState: LoadState;
   media: MediaMap;
   deletions: NostrEvent[];

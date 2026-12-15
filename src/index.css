@@ -1,75 +1,62 @@
 @import "tailwindcss";
 
+/* Tokens copied from soveng.com (soveng/website, src/styles.css). */
 @theme {
-  --color-ink: #0a0a0b;
-  --color-panel: #141416;
-  --color-panel-2: #1c1c20;
-  --color-edge: #2a2a30;
-  --color-flame: #f7931a;
-  --color-flame-soft: #ffb454;
-  --color-muted: #8b8b93;
+  --color-*: initial;
+  --color-ink: #080808;
+  --color-bone: #eee8dd;
+  --color-dim: #a7a29a;
+  --color-red: #ed3238;
+  --color-line: #333;
+  --color-line-strong: #444;
+  --color-panel: #111;
 
-  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-brand: "IM Fell Double Pica", Georgia, "Times New Roman", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-*: initial;
+  --font-serif: "EB Garamond", Georgia, serif;
+  --font-mono: "DM Mono", monospace;
+
+  --text-label: clamp(13px, calc(12px + 0.15vw), 15px);
+  --text-body: clamp(18px, calc(17px + 0.3vw), 22px);
+  --text-lead: clamp(22px, 2.2vw, 30px);
+  /* .content-shell h1 on soveng.com. */
+  --text-h1: clamp(56px, 8vw, 128px);
 }
 
-html,
-body,
-#root {
-  height: 100%;
+/* soveng.com labels (.section-index): mono, uppercase, tracked. */
+@utility label {
+  font: 400 var(--text-label) / 1.35 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-html,
-body {
+/* soveng.com page gutters. */
+@utility shell {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 5vw;
+}
+
+html {
+  scrollbar-gutter: stable;
+  background: var(--color-ink);
   overflow-x: clip;
-}
-
-.font-brand {
-  font-family: var(--font-brand);
-}
-
-.page-shell {
-  padding-inline: 1.25rem;
-}
-
-@media (min-width: 640px) {
-  .page-shell {
-    padding-inline: 2rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .page-shell {
-    padding-inline: 3rem 2rem;
-  }
 }
 
 body {
   margin: 0;
-  background-color: var(--color-ink);
-  color: #ededed;
-  font-family: var(--font-sans);
+  min-height: 100vh;
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font: 400 var(--text-body) / 1.35 var(--font-serif);
   -webkit-font-smoothing: antialiased;
-  background-image:
-    radial-gradient(55rem 55rem at 0% 0%, rgba(247, 147, 26, 0.07), transparent 55%),
-    radial-gradient(40rem 40rem at 100% 100%, rgba(247, 147, 26, 0.04), transparent 50%);
-  background-attachment: fixed;
 }
 
 ::selection {
-  background: var(--color-flame);
-  color: #0a0a0b;
+  color: var(--color-ink);
+  background: var(--color-red);
 }
 
-@keyframes pop {
-  0% {
-    transform: scale(0.85);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
+:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 6px;
 }

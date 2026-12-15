@@ -4,15 +4,17 @@ import { Navigate, Outlet, useParams } from "react-router-dom";
 
 import { getContest, phase } from "../contests";
 import type { Contest } from "../contests/types";
+import { Header } from "../components/Header";
+import { Meta } from "../components/ui";
 import { loadSnapshot, startLiveIngest } from "../nostr/ingest";
 import { ContestContext, type ContestData } from "./hooks";
 
-type Loaded = Omit<ContestData, "contest">;
+type Loaded = Omit<ContestData, "contest" | "phase">;
 
 function ContestProvider({ contest }: { contest: Contest }) {
   const [loaded, setLoaded] = useState<Loaded>({ loadState: "loading", media: {}, deletions: [] });
   const [now] = useState(() => Math.floor(Date.now() / 1000));
-  const final = phase(contest, now) === "final";
+  const current = phase(contest, now);
 
   useEffect(() => {
     let cancelled = false;
@@ -24,7 +26,7 @@ function ContestProvider({ contest }: { contest: Contest }) {
       (s) => {
         if (cancelled) return;
         setLoaded({ loadState: "ready", media: s.media, deletions: s.deletions });
-        if (!final) stopLive = startLiveIngest(contest, s.entries, addDeletion);
+        if (current !== "final") stopLive = startLiveIngest(contest, s.entries, addDeletion);
       },
       (error: unknown) => {
         console.error(error);
@@ -35,17 +37,20 @@ function ContestProvider({ contest }: { contest: Contest }) {
       cancelled = true;
       stopLive();
     };
-  }, [contest, final]);
+  }, [contest, current]);
 
   useEffect(() => {
     document.title = `${contest.edition} · ${contest.name}`;
   }, [contest]);
 
   return (
-    <ContestContext.Provider value={{ contest, ...loaded }}>
-      <Suspense fallback={<p className="page-shell py-24 font-mono text-sm text-muted">Loading…</p>}>
-        <Outlet />
-      </Suspense>
+    <ContestContext.Provider value={{ contest, phase: current, ...loaded }}>
+      <Header />
+      <main className="shell pt-16 pb-24 sm:pt-24">
+        <Suspense fallback={<Meta>Loading…</Meta>}>
+          <Outlet />
+        </Suspense>
+      </main>
     </ContestContext.Provider>
   );
 }

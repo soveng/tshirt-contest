@@ -1,21 +1,17 @@
 import { useContest } from "../app/hooks";
 import type { SubmissionScore } from "../core/ratings";
 import { StarsDisplay } from "./Stars";
+import { Meta } from "./ui";
 
-export function ResultsScore({
-  score,
-  starSize = 16,
-}: {
-  score: SubmissionScore;
-  starSize?: number;
-}) {
+/** Stars for the average, then the number and how many judges rated. */
+export function ResultsScore({ score }: { score: SubmissionScore }) {
   const { contest } = useContest();
   return (
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <StarsDisplay value={score.average} size={starSize} />
-      <span className="font-mono text-xs text-muted">
-        {score.average.toFixed(1)} · {score.count}/{contest.judges.length} judges
-      </span>
-    </div>
+    <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <StarsDisplay value={score.average} size={16} />
+      <Meta>
+        {score.average.toFixed(2)} from {score.count} of {contest.judges.length} judges
+      </Meta>
+    </span>
   );
 }

@@ -1,60 +1,27 @@
+import { useContest } from "../app/hooks";
 import type { Ranked } from "../core/ratings";
-import { Author } from "./Author";
-import { EntryCarousel } from "./EntryCarousel";
-import { useEntryCarousel } from "./use-entry-carousel";
-import { EntryDateLink } from "./EntryDateLink";
-import { ResultsScore } from "./ResultsScore";
+import { GalleryCard } from "./GalleryCard";
+import { Meta } from "./ui";
 
-function WinnerCard({
-  item,
-  featured,
-}: {
-  item: Ranked;
-  featured?: boolean;
-}) {
-  const { submission, score, rank } = item;
-  const { rootRef, active, image, hasCarousel, showSlide } = useEntryCarousel(submission);
+const PLACES = ["1st place", "2nd place", "3rd place"];
 
-  return (
-    <article
-      ref={rootRef}
-      className={`overflow-hidden rounded-xl border border-edge bg-panel-2 ${
-        featured ? "sm:scale-[1.03] sm:shadow-lg sm:shadow-flame/5" : ""
-      }`}
-    >
-      <div className="relative bg-ink">
-        <EntryCarousel
-          submission={submission}
-          active={active}
-          image={image}
-          hasCarousel={hasCarousel}
-          showSlide={showSlide}
-          imageClassName="block w-full object-cover"
-          tapToNavigate
-        />
-        <span
-          className="pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-flame px-2.5 py-1 font-mono text-xs font-semibold text-ink"
-        >
-          #{rank}
-        </span>
-      </div>
-      <div className="space-y-3 px-4 py-4">
-        <Author pubkey={submission.pubkey} size={24} />
-        <ResultsScore score={score} starSize={featured ? 18 : 16} />
-        <EntryDateLink submission={submission} compact />
-      </div>
-    </article>
-  );
-}
-
+/** The top three, laid out like the prize row on the soveng.com contest page. */
 export function WinnersPodium({ items }: { items: Ranked[] }) {
-  if (items.length === 0) return null;
-
+  const { contest } = useContest();
   return (
-    <div className="grid gap-4 sm:grid-cols-3 sm:gap-6 sm:items-end">
-      {items.map((item, index) => (
-        <WinnerCard key={item.submission.id} item={item} featured={index === 0} />
+    <ol className="grid gap-12 border-y border-line py-10 md:grid-cols-[1.3fr_1fr_1fr] md:gap-6">
+      {items.map(({ submission, score, rank }) => (
+        <li key={submission.id} className="min-w-0">
+          <Meta>{PLACES[rank - 1]}</Meta>
+          <p className={`mt-4 mb-3 text-[clamp(32px,4.2vw,64px)] leading-none tracking-[-0.04em] ${rank === 1 ? "text-red" : ""}`}>
+            {score.average.toFixed(2)}
+          </p>
+          <Meta className="mb-6">
+            {score.count} of {contest.judges.length} judges
+          </Meta>
+          <GalleryCard submission={submission} />
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }
