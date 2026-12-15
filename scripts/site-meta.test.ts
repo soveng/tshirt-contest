@@ -4,6 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { afterAll, beforeAll, expect, test } from "vitest";
+import { extractImages } from "../src/core/media";
+import type { Snapshot } from "../src/core/snapshot";
 
 const output = mkdtempSync(join(tmpdir(), "contest-meta-"));
 const siteUrl = "https://tshirt.soveng.com";
@@ -42,4 +44,29 @@ test.each(["judges", "results"])("legacy /%s keeps its archived contest preview"
   expect(html).toContain('property="og:title" content="SEC-08 · T-shirt design contest"');
   expect(html).toContain('property="og:image" content="https://tshirt.soveng.com/og/sec-08.png"');
   expect(html).toContain("final judge ratings and results");
+});
+
+test.each(["sec-08", "sec-09"])("%s uses its own contest artwork", async (id) => {
+  const crop = { left: 0, top: 0, width: 600, height: 630 };
+  const expected = await sharp(`scripts/og-artwork/${id}.png`).resize(1200, 630).extract(crop).removeAlpha().raw().toBuffer();
+  const actual = await sharp(join(output, "og", `${id}.png`)).extract(crop).removeAlpha().raw().toBuffer();
+  expect(actual.equals(expected)).toBe(true);
+});
+
+test("SEC-08 thumbnails show the three podium winners in rank order", async () => {
+  const snapshot: Snapshot = JSON.parse(readFileSync("public/data/sec-08.json", "utf8"));
+  const winners = [
+    "50cb2eed59b6fecf0c315cdff4ce62503b4ece87a8e7da6e49b088ebfcd18b33",
+    "21968e1ad6b923244053da5411309a5344d4688b7f4025e38f2db691c86f73ef",
+    "36b6bec55616e503c5d87c93ee24e07437e6c5cdb564d6e092312728ffa2d127",
+  ];
+  for (const [index, id] of winners.entries()) {
+    const entry = snapshot.entries.find((event) => event.id === id)!;
+    const image = snapshot.media[extractImages(entry)[0]].thumb;
+    const expected = await sharp(join("public", image)).resize(144, 150, { fit: "contain", background: "#111" })
+      .removeAlpha().raw().toBuffer();
+    const actual = await sharp(join(output, "og/sec-08.png"))
+      .extract({ left: 680 + index * 166, top: 414, width: 144, height: 150 }).removeAlpha().raw().toBuffer();
+    expect(actual.equals(expected)).toBe(true);
+  }
 });
