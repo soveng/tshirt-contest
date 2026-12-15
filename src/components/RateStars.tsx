@@ -15,7 +15,7 @@ export function RateStars({
   myRating: number | undefined;
   size?: number;
 }) {
-  const { contest } = useContest();
+  const { contest, phase } = useContest();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -24,8 +24,8 @@ export function RateStars({
     setError(null);
     try {
       await publishRating(submission, stars, contest);
-    } catch {
-      setError("Could not publish");
+    } catch (error) {
+      setError(String(error));
     } finally {
       setPending(false);
     }
@@ -33,8 +33,8 @@ export function RateStars({
 
   return (
     <div>
-      <StarsInput value={myRating ?? 0} onRate={rate} disabled={pending} size={size} />
-      {error && <p className="label mt-2 text-red">{error}</p>}
+      <StarsInput value={myRating ?? 0} onRate={rate} disabled={pending || phase === "final"} size={size} />
+      {error && <p role="alert" className="label mt-2 text-red normal-case">{error}</p>}
     </div>
   );
 }
