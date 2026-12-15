@@ -20,7 +20,7 @@ export function EntryImage({ url, size, className, eager = false }: {
 
   if (failures >= sources.length) {
     return (
-      <div className={`${className} flex aspect-square items-center justify-center bg-panel-2 font-mono text-xs text-muted`}>
+      <div className={`${className} label flex aspect-square items-center justify-center bg-panel text-dim`}>
         Image unavailable
       </div>
     );

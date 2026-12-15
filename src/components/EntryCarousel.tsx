@@ -1,96 +1,31 @@
 import type { Submission } from "../core/entries";
 import { EntryImage } from "./EntryImage";
+import { useEntryCarousel } from "./use-entry-carousel";
 
-export function EntryCarousel({
-  submission,
-  active,
-  image,
-  hasCarousel,
-  showSlide,
-  imageClassName,
-  tapToNavigate = false,
-}: {
-  submission: Submission;
-  active: number;
-  image: string;
-  hasCarousel: boolean;
-  showSlide: (next: number) => void;
-  imageClassName: string;
-  tapToNavigate?: boolean;
-}) {
+const SIDE = "group absolute inset-y-0 flex w-1/2 cursor-pointer items-center px-3 text-2xl text-bone";
+const ARROW = "flex h-10 w-10 items-center justify-center bg-ink/70 opacity-60 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 sm:opacity-0";
+
+/** An entry's images. Each half of the image steps to the previous or next one. */
+export function EntryCarousel({ submission, className = "" }: { submission: Submission; className?: string }) {
+  const { rootRef, active, image, hasCarousel, showSlide } = useEntryCarousel(submission);
   const count = submission.images.length;
-  const prev = () => showSlide((active - 1 + count) % count);
-  const next = () => showSlide((active + 1) % count);
 
   return (
-    <>
-      <EntryImage key={image} url={image} size="full" className={imageClassName} eager={hasCarousel} />
-
-      {count > 1 &&
-        (tapToNavigate ? (
-          <>
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-ink/50 to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-ink/50 to-transparent" />
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous image"
-              className="group/nav absolute inset-y-0 left-0 flex w-1/2 cursor-pointer items-center justify-start pl-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flame"
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink/70 text-lg text-neutral-100 opacity-50 transition-opacity duration-150 sm:opacity-0 sm:group-hover/nav:opacity-100">
-                ‹
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next image"
-              className="group/nav absolute inset-y-0 right-0 flex w-1/2 cursor-pointer items-center justify-end pr-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flame"
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink/70 text-lg text-neutral-100 opacity-50 transition-opacity duration-150 sm:opacity-0 sm:group-hover/nav:opacity-100">
-                ›
-              </span>
-            </button>
-            <div
-              className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5"
-              aria-hidden="true"
-            >
-              {Array.from({ length: count }, (_, index) => (
-                <span
-                  key={index}
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    index === active ? "bg-neutral-100" : "bg-neutral-400/70"
-                  }`}
-                />
-              ))}
-            </div>
-          </>
-        ) : (
-          <>
-            <button
-              type="button"
-              onClick={prev}
-              className="absolute top-1/2 left-3 -translate-y-1/2 cursor-pointer rounded-full bg-ink/70 px-3 py-2 text-neutral-200 hover:bg-ink"
-              aria-label="Previous image"
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer rounded-full bg-ink/70 px-3 py-2 text-neutral-200 hover:bg-ink"
-              aria-label="Next image"
-            >
-              ›
-            </button>
-          </>
-        ))}
-
-      {count > 1 && (
-        <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-ink/70 px-2 py-0.5 font-mono text-[10px] text-neutral-300">
-          {active + 1}/{count}
-        </span>
+    <div ref={rootRef} className={`relative bg-panel ${className}`}>
+      <EntryImage key={image} url={image} size="full" className="block w-full" eager={hasCarousel} />
+      {hasCarousel && (
+        <>
+          <button type="button" onClick={() => showSlide((active - 1 + count) % count)} aria-label="Previous image" className={`${SIDE} left-0 justify-start`}>
+            <span className={ARROW}>‹</span>
+          </button>
+          <button type="button" onClick={() => showSlide((active + 1) % count)} aria-label="Next image" className={`${SIDE} right-0 justify-end`}>
+            <span className={ARROW}>›</span>
+          </button>
+          <span className="label pointer-events-none absolute right-3 bottom-3 bg-ink/70 px-2 py-1">
+            {active + 1} / {count}
+          </span>
+        </>
       )}
-    </>
+    </div>
   );
 }

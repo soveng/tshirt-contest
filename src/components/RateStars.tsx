@@ -34,7 +34,7 @@ export function RateStars({
   return (
     <div>
       <StarsInput value={myRating ?? 0} onRate={rate} disabled={pending} size={size} />
-      {error && <p className="mt-1 font-mono text-[11px] text-flame-soft">{error}</p>}
+      {error && <p className="label mt-2 text-red">{error}</p>}
     </div>
   );
 }

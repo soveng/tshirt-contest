@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { getDisplayName, getProfilePicture } from "applesauce-core/helpers";
 import { nip19 } from "nostr-tools";
 
@@ -8,49 +9,30 @@ function shortNpub(pubkey: string): string {
   return `${npub.slice(0, 10)}…${npub.slice(-4)}`;
 }
 
-function useAuthor(pubkey: string) {
-  const profile = useProfile(pubkey);
-  return {
-    name: getDisplayName(profile) || shortNpub(pubkey),
-    picture: getProfilePicture(profile, `https://robohash.org/${pubkey}.png?set=set1`),
-  };
-}
-
-export function Author({ pubkey, size = 28 }: { pubkey: string; size?: number }) {
-  const { name, picture } = useAuthor(pubkey);
-
-  return (
-    <div className="flex min-w-0 items-center gap-2">
-      <img
-        src={picture}
-        alt=""
-        width={size}
-        height={size}
-        className="shrink-0 rounded-full border border-edge object-cover"
-        style={{ width: size, height: size }}
-      />
-      <span
-        className={`truncate font-medium text-neutral-200 ${size <= 20 ? "text-[11px]" : size <= 22 ? "text-xs" : "text-sm"}`}
-      >
-        {name}
+/** A profile picture, or the first letter of the name when there is none or it fails to load. */
+function Avatar({ picture, name, size }: { picture: string | undefined; name: string; size: number }) {
+  const [failed, setFailed] = useState(false);
+  const box = { width: size, height: size };
+  if (!picture || failed) {
+    return (
+      <span style={box} className="flex shrink-0 items-center justify-center rounded-full border border-line font-mono text-[11px] text-dim uppercase" aria-hidden>
+        {Array.from(name)[0]}
       </span>
-    </div>
-  );
+    );
+  }
+  return <img src={picture} alt="" width={size} height={size} style={box} onError={() => setFailed(true)} className="shrink-0 rounded-full object-cover" />;
 }
 
-/** Just the avatar, for compact rows like per-judge ratings */
-export function AuthorAvatar({ pubkey, size = 24 }: { pubkey: string; size?: number }) {
-  const { name, picture } = useAuthor(pubkey);
-
+/** An entrant's or judge's picture and name from their kind 0 profile. */
+export function Author({ pubkey, size = 24 }: { pubkey: string; size?: number }) {
+  const profile = useProfile(pubkey);
+  const name = getDisplayName(profile) || shortNpub(pubkey);
+  const picture = getProfilePicture(profile);
   return (
-    <img
-      src={picture}
-      alt={name}
-      title={name}
-      width={size}
-      height={size}
-      className="rounded-full border border-edge object-cover"
-      style={{ width: size, height: size }}
-    />
+    <span className="flex min-w-0 items-center gap-2.5">
+      {/* The key starts a new picture without the failure of the last one. */}
+      <Avatar key={picture} picture={picture} name={name} size={size} />
+      <span className="truncate">{name}</span>
+    </span>
   );
 }
