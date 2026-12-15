@@ -37,4 +37,4 @@ Each contest's dates, judges, entry rule and rating namespace live in `src/conte
 
 `npm run build` writes static title, description, canonical and social tags for each contest. The root previews the current contest; `/judges` and `/results` keep the legacy contest preview. Public URLs use `https://tshirt.soveng.com`, or `VITE_SITE_URL` when set.
 
-Run `npm run generate:og` after changing a contest's name, deadline or results status. It creates 1200 × 630 PNG cards under `public/og/` using the shirt artwork in `scripts/og-shirt.png`, theme tokens, brandmark and bundled EB Garamond and DM Mono fonts. Commit the cards with the contest change. Font licenses live in `scripts/fonts/`.
+Run `npm run generate:og` after changing a contest's name, results status or archived entry images. It creates 1200 × 630 PNG cards under `public/og/` using the contest-page artwork adapted in `scripts/og-contest.png`, the first three archived entries, theme tokens, brandmark and bundled EB Garamond and DM Mono fonts. Each entry's first image stays intact inside its preview tile. Commit the cards with the contest change. Font licenses live in `scripts/fonts/`.
