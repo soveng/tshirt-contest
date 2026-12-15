@@ -22,7 +22,7 @@ function rating(judge: string, stars: number, createdAt = 1, namespace = NS, ent
 }
 
 function entry(id: string, createdAt = 1) {
-  return toSubmission({ id, pubkey: "a".repeat(64), created_at: createdAt, kind: 1, tags: [], content: "", sig: "" });
+  return toSubmission({ id, pubkey: "a".repeat(64), created_at: createdAt, kind: 1, tags: [], content: "", sig: "" }, false);
 }
 
 describe("parseRating", () => {

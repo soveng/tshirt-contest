@@ -11,8 +11,8 @@ export interface JudgeRating {
 }
 
 export interface SubmissionScore {
-  /** Mean of each judge's latest rating, or null when unrated. */
-  average: number | null;
+  /** Mean of each judge's latest rating. Only rated entries have a score. */
+  average: number;
   count: number;
   /** Latest stars per judge pubkey. */
   byJudge: Record<string, number>;
@@ -80,10 +80,9 @@ export function rankSubmissions(subs: Submission[], scores: Map<string, Submissi
     const score = scores.get(submission.id);
     return score ? [{ submission, score }] : [];
   });
-  // scoreSubmissions only stores rated entries, so every average here is a number.
   rated.sort(
     (a, b) =>
-      b.score.average! - a.score.average! ||
+      b.score.average - a.score.average ||
       b.score.count - a.score.count ||
       b.submission.createdAt - a.submission.createdAt,
   );

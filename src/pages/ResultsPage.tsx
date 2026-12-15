@@ -1,21 +1,17 @@
-import { useEntriesLoading, useLeaderboard } from "../hooks";
+import { useLeaderboard } from "../app/hooks";
 import { Header } from "../components/Header";
-import { JudgesSkeleton } from "../components/LoadingState";
-import { RatingsIngest } from "../components/RatingsIngest";
+import { JudgesSkeleton, LoadGate } from "../components/LoadingState";
+import { PageIntro } from "../components/PageIntro";
 import { ResultsList } from "../components/ResultsList";
 import { WinnersPodium } from "../components/WinnersPodium";
 
 function ResultsIntro() {
   return (
-    <section className="page-shell max-w-2xl pt-8 pb-10 sm:pt-12 sm:pb-12">
-      <p className="mb-3 font-mono text-xs tracking-[0.25em] text-flame uppercase">SEC-08 · Contest</p>
-      <h1 className="font-display text-4xl leading-[0.95] font-extrabold tracking-tight text-neutral-50 sm:text-5xl lg:text-6xl">
-        T-Shirt Design <span className="text-flame">Results</span>
-      </h1>
+    <PageIntro title="Results">
       <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
         Ranked by average judge score. Scores update as judges rate entries on Nostr.
       </p>
-    </section>
+    </PageIntro>
   );
 }
 
@@ -32,21 +28,17 @@ function ResultsEmptyState() {
 }
 
 export function ResultsPage() {
-  const { leaderboard, winners, rest } = useLeaderboard();
-  const loading = useEntriesLoading();
+  const leaderboard = useLeaderboard();
+  const winners = leaderboard.slice(0, 3);
+  const rest = leaderboard.slice(3);
 
   return (
     <div className="min-h-full">
-      <RatingsIngest />
       <Header mode="results" submissionCount={leaderboard.length} />
       <ResultsIntro />
 
       <main className="page-shell max-w-6xl pb-24">
-        {loading ? (
-          <JudgesSkeleton />
-        ) : leaderboard.length === 0 ? (
-          <ResultsEmptyState />
-        ) : (
+        <LoadGate skeleton={<JudgesSkeleton />} empty={<ResultsEmptyState />} isEmpty={leaderboard.length === 0}>
           <div className="flex flex-col gap-12 sm:gap-16">
             <WinnersPodium items={winners} />
             {rest.length > 0 && (
@@ -58,7 +50,7 @@ export function ResultsPage() {
               </section>
             )}
           </div>
-        )}
+        </LoadGate>
       </main>
     </div>
   );

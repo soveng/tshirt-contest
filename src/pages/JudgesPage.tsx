@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
-import { useActiveAccount, useEntriesLoading, useIsJudge, useRankedSubmissions } from "../hooks";
+import { useActiveAccount, useIsJudge, useScores, useSubmissions } from "../app/hooks";
 import { EmptyState } from "../components/EmptyState";
 import { Header } from "../components/Header";
-import { JudgesSkeleton } from "../components/LoadingState";
-import { RatingsIngest } from "../components/RatingsIngest";
+import { JudgesSkeleton, LoadGate } from "../components/LoadingState";
+import { PageIntro } from "../components/PageIntro";
 import { SubmissionCard } from "../components/SubmissionCard";
 
 type FilterMode = "all" | "unrated" | "rated";
@@ -15,11 +15,7 @@ function JudgesIntro({ unratedCount, filter, onFilterChange }: {
   onFilterChange: (f: FilterMode) => void;
 }) {
   return (
-    <section className="page-shell max-w-2xl pt-8 pb-10 sm:pt-12 sm:pb-12">
-      <p className="mb-3 font-mono text-xs tracking-[0.25em] text-flame uppercase">SEC-08 · Contest</p>
-      <h1 className="font-display text-4xl leading-[0.95] font-extrabold tracking-tight text-neutral-50 sm:text-5xl lg:text-6xl">
-        T-Shirt Design <span className="text-flame">Judging</span>
-      </h1>
+    <PageIntro title="Judging">
       <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
         Rate each entry from one to five stars. Your votes are signed to Nostr and scoped to this
         contest; other judges&apos; ratings stay hidden from you.
@@ -45,58 +41,43 @@ function JudgesIntro({ unratedCount, filter, onFilterChange }: {
           </button>
         ))}
       </div>
-    </section>
+    </PageIntro>
   );
 }
 
 export function JudgesPage() {
-  return <JudgesPageContent />;
-}
-
-function JudgesPageContent() {
   const account = useActiveAccount();
   const isJudge = useIsJudge();
-  const ranked = useRankedSubmissions();
-  const loading = useEntriesLoading();
+  const submissions = useSubmissions();
+  const scores = useScores();
   const [filter, setFilter] = useState<FilterMode>("all");
 
-  const filtered = useMemo(() => {
-    if (!account || filter === "all") return ranked;
-    return ranked.filter((item) => {
-      const rated = account.pubkey in item.score.byJudge;
-      return filter === "unrated" ? !rated : rated;
-    });
-  }, [ranked, account, filter]);
-
-  const unratedCount = useMemo(
-    () => (account ? ranked.filter((item) => !(account.pubkey in item.score.byJudge)).length : 0),
-    [ranked, account],
-  );
+  const myRating = (id: string) => (account ? scores.get(id)?.byJudge[account.pubkey] : undefined);
+  const unratedCount = account ? submissions.filter((s) => myRating(s.id) === undefined).length : 0;
+  const shown =
+    !account || filter === "all"
+      ? submissions
+      : submissions.filter((s) => (myRating(s.id) === undefined) === (filter === "unrated"));
 
   return (
     <div className="min-h-full">
-      <RatingsIngest />
-      <Header mode="judges" submissionCount={filtered.length} />
+      <Header mode="judges" submissionCount={shown.length} />
       <JudgesIntro unratedCount={unratedCount} filter={filter} onFilterChange={setFilter} />
 
       <main className="page-shell max-w-6xl pb-24">
-        {loading ? (
-          <JudgesSkeleton />
-        ) : filtered.length === 0 ? (
-          <EmptyState />
-        ) : (
+        <LoadGate skeleton={<JudgesSkeleton />} empty={<EmptyState />} isEmpty={shown.length === 0}>
           <div className="flex flex-col gap-16 sm:gap-20">
-            {filtered.map((item, index) => (
+            {shown.map((submission, index) => (
               <SubmissionCard
-                key={item.submission.id}
-                item={item}
+                key={submission.id}
+                submission={submission}
                 index={index}
                 isJudge={isJudge}
-                viewerPubkey={account?.pubkey}
+                myRating={myRating(submission.id)}
               />
             ))}
           </div>
-        )}
+        </LoadGate>
       </main>
     </div>
   );

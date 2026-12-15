@@ -1,4 +1,4 @@
-import type { Submission } from "../types";
+import type { Submission } from "../core/entries";
 import { Author } from "./Author";
 import { EntryCarousel } from "./EntryCarousel";
 import { useEntryCarousel } from "./use-entry-carousel";
