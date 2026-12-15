@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { CONTESTS, currentContest, getContest, phase } from "./index";
+import { CONTESTS, currentContest, getContest, hashtagSearchUrl, phase } from "./index";
 import { eventId, npub, unix } from "./shared";
 
 const sec08 = getContest("sec-08")!;
@@ -46,5 +46,11 @@ describe("config", () => {
     const note = "note1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsxthhhz";
     expect(() => npub(note)).toThrow(/npub/);
     expect(() => eventId("npub1s0veng2gvfwr62acrxhnqexq76sj6ldg3a5t935jy8e6w3shr5vsnwrmq5")).toThrow(/event/);
+  });
+});
+
+describe("hashtagSearchUrl", () => {
+  test("searches the hashtag over the days the contest was open", () => {
+    expect(hashtagSearchUrl(sec08)).toBe("https://ants.sh/?q=%23SovEng+since%3A2026-05-26+until%3A2026-06-16");
   });
 });

@@ -1,4 +1,4 @@
-import type { RankedSubmission } from "../hooks";
+import type { Ranked } from "../core/ratings";
 import { Author } from "./Author";
 import { EntryCarousel } from "./EntryCarousel";
 import { useEntryCarousel } from "./use-entry-carousel";
@@ -9,7 +9,7 @@ function WinnerCard({
   item,
   featured,
 }: {
-  item: RankedSubmission;
+  item: Ranked;
   featured?: boolean;
 }) {
   const { submission, score, rank } = item;
@@ -47,7 +47,7 @@ function WinnerCard({
   );
 }
 
-export function WinnersPodium({ items }: { items: RankedSubmission[] }) {
+export function WinnersPodium({ items }: { items: Ranked[] }) {
   if (items.length === 0) return null;
 
   return (

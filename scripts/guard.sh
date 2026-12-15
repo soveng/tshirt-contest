@@ -4,11 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 status=0
 
-# Legacy files that predate this guard. The multi-contest rewrite deletes them.
-# Do not add files here.
-legacy=(':!src/config.ts' ':!src/components/Header.tsx' ':!src/pages/JudgesPage.tsx' ':!src/pages/ResultsPage.tsx')
-
-if git grep -niE 'sec-[0-9]+' -- src ':!src/contests/' ':!*.test.*' "${legacy[@]}"; then
+if git grep -niE 'sec-[0-9]+' -- src ':!src/contests/' ':!*.test.*'; then
   echo "guard: contest names belong in src/contests/" >&2
   status=1
 fi
