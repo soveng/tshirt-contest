@@ -1,4 +1,4 @@
-import { finalizeEvent, generateSecretKey, type NostrEvent } from "nostr-tools";
+import { finalizeEvent, generateSecretKey, getPublicKey, type NostrEvent } from "nostr-tools";
 import { describe, expect, test } from "vitest";
 
 import { sec09 } from "../contests/sec-09";
@@ -7,6 +7,7 @@ import {
   buildSnapshot,
   emptySnapshot,
   mergeSnapshot,
+  previewEntries,
   ratedButMissing,
   unstoredImages,
   relatedFilters,
@@ -116,6 +117,25 @@ describe("building a snapshot", () => {
     }));
     const archive = snapshot({ entries: [{ ...entry, id: stored }], ratings });
     expect(ratedButMissing(archive, { ...contest, exclude: [excluded] })).toEqual([missing]);
+  });
+});
+
+describe("previewEntries", () => {
+  const contest = { ...sec09, include: [], exclude: [], judges: [getPublicKey(key)] };
+  const entryTags = [["t", "soveng"], ["p", OFFICIAL_PUBKEY]];
+  const entries = [1, 2, 3, 4, 5].map((t) => signed(1, contest.opensAt + t, `https://img.example/${t}.png`, entryTags));
+  const rate = (e: NostrEvent, stars: number) =>
+    signed(1985, contest.opensAt + 9, "", [["L", contest.ratingNamespace], ["l", String(stars), contest.ratingNamespace], ["e", e.id]]);
+
+  test("shows the three oldest entries and skips a note excluded after it was archived", () => {
+    const archive = snapshot({ entries });
+    expect(previewEntries(archive, { ...contest, exclude: [entries[0].id] })).toEqual(entries.slice(1, 4));
+  });
+
+  test("shows the podium once results are published", () => {
+    const ratings = [rate(entries[0], 2), rate(entries[1], 5), rate(entries[2], 4), rate(entries[3], 3)];
+    const archive = snapshot({ entries, ratings });
+    expect(previewEntries(archive, { ...contest, resultsPublished: true })).toEqual([entries[1], entries[2], entries[3]]);
   });
 });
 
