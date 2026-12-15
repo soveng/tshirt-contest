@@ -56,7 +56,7 @@ An entry is a kind 1 note inside the contest window, with an image and no video,
 | `excludeAuthors` | Hides every note from one pubkey | `npub`, decoded with `npub` |
 | `include` | Adds a note that missed the rule | `nevent` or `note`, decoded with `eventId` |
 
-Add a comment above each list, or each group of notes, that says why, as `src/contests/sec-08.ts` does. The snapshot never stores a note that is already excluded. A note archived before its exclusion stays in `public/data/`, but the gallery and results skip it. So do the preview cards of published contests, after `npm run generate:og`.
+Add a comment above each list, or each group of notes, that says why, as `src/contests/sec-08.ts` does. The snapshot never stores a note that is already excluded. A note archived before its exclusion stays in `public/data/`, but the gallery, results and preview cards skip it.
 
 `npm run snapshot` prints the ids of notes that judges rated but the archive lacks. Those are candidates for `include`.
 
@@ -93,4 +93,4 @@ Every push to `master` deploys through the Vercel Git integration. There is no V
 
 `npm run build` writes static title, description, canonical and social tags for each contest. The root previews the current contest; `/judges` and `/results` keep the SEC-08 preview (`LEGACY_CONTEST_ID`). Public URLs use `https://tshirt.soveng.com`, or `VITE_SITE_URL` when set.
 
-Run `npm run generate:og` after changing a contest's name, results status, archived ratings or entry images. It creates 1200 × 630 PNG cards under `public/og/` using each contest's `previewArtwork`, theme tokens, brandmark and bundled EB Garamond and DM Mono fonts. SEC-08 uses the original poster converted to lossless WebP; portrait artwork fits intact on the left. Published contests show their three podium winners in rank order, using the gallery's scoring rules. Other contests show their three oldest archived entries. Preview tiles use each entry's first image unless the contest's `previewImages` selects another original image URL for that entry ID. Commit the cards with the contest change. Font licenses live in `scripts/fonts/`.
+Run `npm run generate:og` after changing a contest's name, entry lists, results status, archived ratings or entry images. It creates 1200 × 630 PNG cards under `public/og/` using each contest's `previewArtwork`, theme tokens, brandmark and bundled EB Garamond and DM Mono fonts. SEC-08 uses the original poster converted to lossless WebP; portrait artwork fits intact on the left. Published contests show their three podium winners in rank order, using the gallery's scoring rules. Other contests show their three oldest entries. Preview tiles use each entry's first image unless the contest's `previewImages` selects another original image URL for that entry ID. Commit the cards with the contest change. Font licenses live in `scripts/fonts/`.

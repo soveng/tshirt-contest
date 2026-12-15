@@ -1,9 +1,9 @@
 import { verifyEvent, type Filter, type NostrEvent } from "nostr-tools";
 
 import type { Contest } from "../contests/types";
-import { isEntry } from "./entries";
+import { isEntry, listSubmissions } from "./entries";
 import { extractImages, type MediaMap } from "./media";
-import { scoreSubmissions } from "./ratings";
+import { rankSubmissions, scoreSubmissions } from "./ratings";
 
 /** The archived events of one contest, stored at public/data/<contest>.json. */
 export interface Snapshot {
@@ -93,6 +93,15 @@ export function buildSnapshot(c: Contest, candidates: NostrEvent[], related: Nos
 export function ratedButMissing(s: Snapshot, c: Contest): string[] {
   const stored = new Set([...s.entries.map((e) => e.id), ...c.exclude]);
   return [...scoreSubmissions(s.ratings, c).keys()].filter((id) => !stored.has(id));
+}
+
+/** The three entries a preview card shows: the podium once results are published, otherwise the oldest. */
+export function previewEntries(s: Snapshot, c: Contest): NostrEvent[] {
+  const submissions = listSubmissions(validEvents(s.entries), s.deletions, c);
+  const featured = c.resultsPublished
+    ? rankSubmissions(submissions, scoreSubmissions(validEvents(s.ratings), c)).map((r) => r.submission)
+    : submissions.reverse();
+  return featured.slice(0, 3).map((sub) => sub.event);
 }
 
 /** Entry image URLs that have no stored copy yet. */

@@ -3,10 +3,8 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { CONTESTS } from "../src/contests";
 import { SERIES_NAME } from "../src/contests/shared";
-import { listSubmissions } from "../src/core/entries";
 import { extractImages } from "../src/core/media";
-import { rankSubmissions, scoreSubmissions } from "../src/core/ratings";
-import { validEvents, type Snapshot } from "../src/core/snapshot";
+import { previewEntries, type Snapshot } from "../src/core/snapshot";
 import { ROOT } from "./archive";
 import { DEFAULT_SITE_URL, escapeMarkup } from "./site-meta";
 
@@ -23,12 +21,7 @@ for (const contest of CONTESTS) {
   const fit = width < height ? { fit: "contain" as const, position: "left", background: COLORS.ink } : {};
   const background = await artwork.resize(1200, 630, fit).png().toBuffer();
   const snapshot: Snapshot = JSON.parse(await readFile(join(ROOT, "public/data", `${contest.id}.json`), "utf8"));
-  const entries = validEvents(snapshot.entries);
-  const featured = contest.resultsPublished
-    ? rankSubmissions(listSubmissions(entries, snapshot.deletions, contest), scoreSubmissions(validEvents(snapshot.ratings), contest))
-      .map(({ submission }) => submission.event)
-    : entries;
-  const previews = await Promise.all(featured.slice(0, 3).map(async (event, index) => ({
+  const previews = await Promise.all(previewEntries(snapshot, contest).map(async (event, index) => ({
     input: await sharp(join(ROOT, "public", snapshot.media[contest.previewImages?.[event.id] ?? extractImages(event)[0]].thumb))
       .resize(144, 150, { fit: "contain", background: COLORS.panel }).png().toBuffer(),
     top: 414, left: 680 + index * 166,
