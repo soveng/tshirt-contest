@@ -32,3 +32,9 @@ npm run media -- sec-08      # image copies into public/media/
 ```
 
 Each contest's dates, judges, entry rule and rating namespace live in `src/contests/`. Shared relays live in `src/contests/shared.ts`.
+
+## Link previews
+
+`npm run build` writes static title, description, canonical and social tags for each contest. The root previews the current contest; `/judges` and `/results` keep the legacy contest preview. Public URLs use `https://tshirt.soveng.com`, or `VITE_SITE_URL` when set.
+
+Run `npm run generate:og` after changing a contest's name, deadline or results status. It creates 1200 × 630 PNG cards under `public/og/` using the theme tokens, brandmark and bundled EB Garamond and DM Mono fonts. Commit the cards with the contest change. Font licenses live in `scripts/fonts/`.

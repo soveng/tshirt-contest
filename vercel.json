@@ -1,3 +1,7 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/:contest(sec-\\d+)/:path*", "destination": "/:contest/index.html" },
+    { "source": "/:page(judges|results)", "destination": "/:page/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }
